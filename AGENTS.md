@@ -27,6 +27,8 @@ internal/v1compat/     own module: databases made by sesam v1.0.0 keep working
 internal/argon/        argon2id hashing (same format as gpanel)
 examples/basic/        a minimal app with SQLite
 wiki/                  documentation (synced to the GitHub wiki)
+.okf/                  knowledge bundle for maintainers and agents: parts, decisions, processes
+.claude/skills/        skills shipped with the repo: okf (the bundle), okf-validate
 scripts/               commit-type.sh (Conventional Commits check) and its test
 ```
 
@@ -78,11 +80,35 @@ make postgres        # throwaway Postgres 18 in Docker on port 55432
 make test-postgres   # everything, including Postgres
 make postgres-stop
 make lint            # shellcheck, script tests, actionlint
+make okf             # check the knowledge bundle in .okf/ (needs uv)
 go run ./examples/basic   # try it: see the comment at the top of the file
 ```
 
 Postgres tests need `SESAM_TEST_POSTGRES` (a DSN); each test runs in its own
 schema, which is dropped afterwards. CI runs them and fails if they skip.
+
+## Knowledge bundle (`.okf/`)
+
+`.okf/` holds what the code does not say: why things are built this way
+(`decisions/`), how the parts fit (`components/`, `concepts/`), how work is
+done (`processes/`) and what comes next (`initiatives/`). It uses the Open
+Knowledge Format: one markdown file per concept with YAML frontmatter
+(`type` required, `sources` pointing at the commits and files a claim comes
+from).
+
+- **Before a task**, read `.okf/index.md` and follow the links that matter.
+  A past `stale_after`, `status: draft` or no `verified` entry means: check
+  against the code before relying on it.
+- **When a change affects a concept** (a decision, a component, a process),
+  update that file in the same PR: body, `generated: { by, at }`, `sources`,
+  links, and a dated entry in `.okf/log.md`. New decisions get a new file in
+  `decisions/`.
+- **The repository is public:** only what can be backed by public commits,
+  pull requests, issues or files goes in. No private notes, no internal
+  tooling or memory references.
+- **Skills:** `.claude/skills/okf` (write, update, read) and
+  `.claude/skills/okf-validate`; other agents can follow their `SKILL.md`.
+  Run `make okf` before committing bundle changes; it must report no issues.
 
 ## Done means tested
 

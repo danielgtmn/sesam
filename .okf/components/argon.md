@@ -1,0 +1,32 @@
+---
+type: Go Package
+title: "internal/argon"
+description: "argon2id password hashing in the same encoded format as gpanel, 64 MiB per hash, concurrency bounded by Slots."
+resource: https://github.com/danielgtmn/sesam/blob/main/internal/argon/argon.go
+tags: [component, security, password]
+generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+stale_after: 2027-02-28
+sources:
+  - id: internal-argon-argon-go
+    resource: https://github.com/danielgtmn/sesam/blob/main/internal/argon/argon.go
+    title: "internal/argon/argon.go"
+  - id: agents-md
+    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    title: "AGENTS.md"
+---
+
+# Responsibility
+
+Hashes and verifies passwords for the [password plugin](/components/password-plugin.md).
+Each hash takes 64 MiB; `Slots` bounds concurrent hashing in one process.[^internal-argon-argon-go]
+
+# Why gpanel's format
+
+gpanel was the first app on sesam; keeping its encoded argon2id format means
+its existing hashes keep verifying after the switch.[^agents-md] See
+[gpanel adoption](/initiatives/gpanel-adoption.md).
+
+Not public API (`internal/`).
+
+[^internal-argon-argon-go]: internal/argon/argon.go
+[^agents-md]: AGENTS.md
