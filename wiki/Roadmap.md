@@ -24,4 +24,6 @@ Every item below has an [issue](https://github.com/danielgtmn/sesam/issues).
 - Sign-in by e-mail code or link
 - A JavaScript client and UI components
 - MySQL (a store in ablage)
-- Acting as a sign-in server for other apps (OpenID Connect)
+- **sesam as an OAuth 2.1 server** (`plugins/oauthserver`, [#30](https://github.com/danielgtmn/sesam/issues/30)): other programs get access on behalf of a person, after the person agrees
+- **Sign-in for MCP servers** (`plugins/mcp`, [#31](https://github.com/danielgtmn/sesam/issues/31)), on top of it, so tools like Claude or Cursor can use the app
+- Acting as a sign-in server for other apps (OpenID Connect), on top of the OAuth server
