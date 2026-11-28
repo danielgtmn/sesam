@@ -24,6 +24,7 @@ sesam is **early**. What exists is tested on every supported database, but the A
 - [[Configuration|Configuration]]: every option of the core
 - [[Password|Password]]: the password plugin
 - [[Two-factor sign-in|Two-Factor]]: codes from an authenticator app and backup codes
+- [[OAuth server|OAuth-Server]]: other programs get access on behalf of a person
 - [[HTTP API|HTTP-API]]: the endpoints
 - [[Databases|Databases]]: SQLite, Postgres, tables and migrations
 - [[Writing Plugins|Writing-Plugins]]

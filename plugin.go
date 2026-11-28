@@ -29,6 +29,13 @@ type RoutesPlugin interface {
 	Routes(r *Router)
 }
 
+// ExpiringPlugin is a Plugin with rows that expire. Auth.DeleteExpired
+// calls its DeleteExpired too.
+type ExpiringPlugin interface {
+	Plugin
+	DeleteExpired(ctx context.Context) error
+}
+
 // Hooks let the app (Config.Hooks) and plugins (Auth.AddHooks) react to
 // what happens. Before-hooks can stop the action by returning an error,
 // which is passed to the caller as is: return a *Error to show the person a

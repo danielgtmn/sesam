@@ -220,7 +220,8 @@ func (a *Auth) Plugin(id string) (Plugin, bool) {
 }
 
 // DeleteExpired removes expired sessions, one-time tokens and attempt
-// counters. Call it now and then, e.g. once an hour.
+// counters, and what expired in plugins that implement ExpiringPlugin.
+// Call it now and then, e.g. once an hour.
 func (a *Auth) DeleteExpired(ctx context.Context) error {
 	now := a.Now()
 	if _, err := a.r.sessions.DeleteWhere(ctx, ablage.Or(
@@ -233,8 +234,17 @@ func (a *Auth) DeleteExpired(ctx context.Context) error {
 		return err
 	}
 	// Windows are at most 7 days long (see Limit).
-	_, err := a.db.Delete(ctx, TableRateLimits, ablage.Lte("window_start", now.Add(-7*24*time.Hour)))
-	return err
+	if _, err := a.db.Delete(ctx, TableRateLimits, ablage.Lte("window_start", now.Add(-7*24*time.Hour))); err != nil {
+		return err
+	}
+	for _, p := range a.cfg.Plugins {
+		if ep, ok := p.(ExpiringPlugin); ok {
+			if err := ep.DeleteExpired(ctx); err != nil {
+				return fmt.Errorf("sesam: plugin %q: %w", p.ID(), err)
+			}
+		}
+	}
+	return nil
 }
 
 func origin(u *url.URL) string { return strings.ToLower(u.Scheme + "://" + u.Host) }

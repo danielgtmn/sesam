@@ -11,6 +11,7 @@
 
 - [[Password|Password]]
 - [[Two-factor sign-in|Two-Factor]]
+- [[OAuth server|OAuth-Server]]
 - [[HTTP API|HTTP-API]]
 - [[Databases|Databases]]
 

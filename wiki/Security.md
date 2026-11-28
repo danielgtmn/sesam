@@ -22,6 +22,15 @@ What sesam does, and what remains the app's job.
 - Every app code and backup code works once. Backup codes have 80 bits and are stored as SHA-256. Wrong codes are limited to 5 per person in 15 minutes.
 - Turning it off needs a code, not only a session.
 
+## OAuth server
+
+- Authorization code flow with PKCE (S256) only; no implicit or password grant. Codes work once for one minute; using one twice revokes what it gave.
+- Access and refresh tokens are random (256 bits) and stored as SHA-256. Refresh tokens rotate; reusing one ends the whole grant. Client secrets are stored as SHA-256 too; wrong secrets are limited to 10 per client in 15 minutes.
+- Tokens are bound to one resource (RFC 8707) and accepted only there. Return addresses must be registered (https, the own computer on any port, or private schemes); `iss` is sent with every answer (RFC 9207).
+- Client documents (client ids that are https addresses) are fetched only from public addresses, without redirects, at most 5 KiB, within 5 seconds, so a client id cannot reach into the app's network.
+- Names and logos of programs that describe or register themselves are not checked: the consent page should show the host of the client id and of the return address.
+- Public endpoints (token, revoke, introspect, register) skip the origin check and allow CORS without credentials; they never use the session cookie.
+
 ## Requests from other sites
 
 Changing requests to the endpoints (and changing requests with a session cookie through `Middleware`) are refused when the browser says they come from another origin (`Origin`, or `Sec-Fetch-Site: cross-site`). With `RequireHeader`, they also need a custom header that other sites cannot set. Your own changing endpoints outside `Middleware` can use `auth.CheckRequest(r)`.
