@@ -36,6 +36,10 @@ A sign-in that needs another step (e.g. a two-factor code) answers `202` with `{
 
 See [[Two-factor sign-in|Two-Factor#endpoints]]: `GET /two-factor`, `POST /two-factor/setup`, `/enable`, `/disable`, `/backup-codes`, `/verify`.
 
+## OAuth server plugin
+
+See [[OAuth server|OAuth-Server#endpoints]]: `/oauth2/authorize`, `/token`, `/revoke`, `/introspect`, `/register`, `/request`, `/consent`, `/consents`. The token, revocation, introspection and registration endpoints are *public*: any site may call them (CORS), they take no cookie, and they answer errors in OAuth's format.
+
 ## Objects
 
 ```json

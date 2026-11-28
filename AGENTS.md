@@ -23,6 +23,7 @@ is gpanel ([ownpanel](https://github.com/danielgtmn/ownpanel)).
                        declares the auth_* tables (ablage repositories)
 plugins/password/      sign-in with e-mail or username and password
 plugins/twofactor/     second step at sign-in: authenticator app codes, backup codes
+plugins/oauthserver/   OAuth 2.1 authorization server (codes + PKCE, hashed tokens, CIMD)
 internal/v1compat/     own module: databases made by sesam v1.0.0 keep working
 internal/argon/        argon2id hashing (same format as gpanel)
 examples/basic/        a minimal app with SQLite

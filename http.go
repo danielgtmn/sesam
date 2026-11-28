@@ -20,12 +20,13 @@ type HandlerFunc func(w http.ResponseWriter, r *http.Request) error
 
 // Router collects the endpoints under Config.BasePath.
 type Router struct {
-	a   *Auth
-	mux *http.ServeMux
+	a      *Auth
+	mux    *http.ServeMux
+	public map[string]bool // full paths registered with HandlePublic
 }
 
 func newRouter(a *Auth) *Router {
-	r := &Router{a: a, mux: http.NewServeMux()}
+	r := &Router{a: a, mux: http.NewServeMux(), public: map[string]bool{}}
 	r.Handle("GET", "/session", a.handleSession)
 	r.Handle("POST", "/sign-out", a.handleSignOut)
 	r.Handle("GET", "/sessions", a.handleSessions)
@@ -44,18 +45,49 @@ func (r *Router) Handle(method, path string, h HandlerFunc) {
 	})
 }
 
+// HandlePublic registers an endpoint that any site may call, e.g. an OAuth
+// token endpoint used by programs and by pages of other origins. The
+// origin check is skipped and browsers get CORS headers that allow any
+// origin without cookies. A public endpoint must therefore never act on
+// the session cookie: it authenticates the caller from the request itself
+// (a client secret, a bearer token, a one-time code).
+func (r *Router) HandlePublic(method, path string, h HandlerFunc) {
+	r.public[r.a.basePath+path] = true
+	r.Handle(method, path, h)
+}
+
 // Handler serves the endpoints of sesam and its plugins under
 // Config.BasePath. Mount it there: mux.Handle("/api/auth/", a.Handler()).
-// Changing requests must come from a trusted origin (see Config).
+// Changing requests must come from a trusted origin (see Config), except
+// for endpoints registered with Router.HandlePublic.
 func (a *Auth) Handler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
+		if a.router.public[r.URL.Path] {
+			AllowAnyOrigin(w)
+			if r.Method == http.MethodOptions {
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+			a.router.mux.ServeHTTP(w, r)
+			return
+		}
 		if err := a.CheckRequest(r); err != nil {
 			a.WriteError(w, r, err)
 			return
 		}
 		a.router.mux.ServeHTTP(w, r)
 	})
+}
+
+// AllowAnyOrigin sets CORS headers that let pages of any origin call an
+// endpoint without cookies, e.g. for metadata documents.
+func AllowAnyOrigin(w http.ResponseWriter) {
+	h := w.Header()
+	h.Set("Access-Control-Allow-Origin", "*")
+	h.Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+	h.Set("Access-Control-Allow-Headers", "Authorization, Content-Type")
+	h.Set("Access-Control-Max-Age", "86400")
 }
 
 func isSafe(method string) bool {

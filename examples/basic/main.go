@@ -1,5 +1,6 @@
 // Command basic is a minimal app with sesam: SQLite, e-mail and password,
-// two-factor sign-in, and one page that needs a signed-in user.
+// two-factor sign-in, one page that needs a signed-in user, and an API
+// that other programs reach with OAuth.
 //
 //	go run ./examples/basic                       # http://localhost:8080
 //	curl -c jar -H 'Content-Type: application/json' \
@@ -15,6 +16,13 @@
 //
 // From then on /sign-in answers 202 "two_factor_required"; send the code to
 // /api/auth/two-factor/verify with the same cookie jar (-b jar -c jar).
+//
+// OAuth: a program registers itself, sends the person to
+// /api/auth/oauth2/authorize, gets a code back and exchanges it for an
+// access token to GET /api/projects. The example has no pages, so the
+// person's part is done with curl too: the authorize request answers with
+// a redirect to /consent?request=…, whose id is posted to
+// /api/auth/oauth2/consent. See wiki/OAuth-Server.md.
 package main
 
 import (
@@ -31,6 +39,7 @@ import (
 	"github.com/danielgtmn/panzerschrank"
 
 	"github.com/danielgtmn/sesam/v2"
+	"github.com/danielgtmn/sesam/v2/plugins/oauthserver"
 	"github.com/danielgtmn/sesam/v2/plugins/password"
 	"github.com/danielgtmn/sesam/v2/plugins/twofactor"
 )
@@ -65,7 +74,15 @@ func main() {
 		log.Fatal(err)
 	}
 	tf := twofactor.New(twofactor.Options{Box: box, Issuer: "sesam example"})
-	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw, tf}})
+	api := base + "/api"
+	oa := oauthserver.New(oauthserver.Options{
+		LoginURL:          "/sign-in", // the app's pages (not part of this example)
+		ConsentURL:        "/consent",
+		Scopes:            map[string]string{"projects:read": "See your projects"},
+		Resources:         []string{api},
+		AllowRegistration: true,
+	})
+	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw, tf, oa}})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -86,6 +103,12 @@ func main() {
 	mux.Handle("GET /me", auth.RequireSession(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cur, _ := sesam.FromContext(r.Context())
 		sesam.WriteJSON(w, http.StatusOK, cur.User)
+	})))
+	mux.Handle("GET "+oa.MetadataPath(), oa.Metadata())
+	protect := oa.Protect(oauthserver.ProtectOptions{Resource: api, Scopes: []string{"projects:read"}})
+	mux.Handle("GET /api/projects", protect(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		acc, _ := oauthserver.AccessFromContext(r.Context())
+		sesam.WriteJSON(w, http.StatusOK, map[string]any{"owner": acc.User.Email, "projects": []string{"website", "shop"}})
 	})))
 	log.Printf("listening on %s", base)
 	log.Fatal(http.ListenAndServe(*addr, auth.Middleware(mux)))

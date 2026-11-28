@@ -66,5 +66,7 @@ err = a.Store().Tx(ctx, func(tx ablage.Store) error {                           
 | `a.AddHooks(sesam.Hooks{…})` | E.g. `BeforeSignIn` to demand a second step: return a `*sesam.StepRequiredError` with a one-time token; `Handler` answers `202` and sets it as a cookie, which the plugin's own endpoint reads with `a.PendingToken(r)` (see `plugins/twofactor`). |
 | `sesam.NewID`, `NewToken`, `HashToken` | Random ids, secrets, and the hash to store instead of a secret. |
 | `sesam.ReadJSON`, `WriteJSON`, `a.SessionFromRequest`, `a.SetSessionCookie`, `a.Meta` | For endpoints. |
+| `r.HandlePublic(method, path, h)` | An endpoint any site may call (no origin check, CORS without credentials), e.g. an OAuth token endpoint. It must not use the session cookie. `sesam.AllowAnyOrigin(w)` sets the same CORS headers on handlers outside `Handler`. |
+| `DeleteExpired(ctx) error` on the plugin | Implement `sesam.ExpiringPlugin`, and `auth.DeleteExpired` cleans up the plugin's expired rows too. |
 
 Return `*sesam.Error` (or `sesam.InvalidInput`) for anything the person should read. Plugins never import other plugins.
