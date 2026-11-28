@@ -1,5 +1,7 @@
 # Update Log
 
 ## 2026-11-28
+* **Addition**: [OAuth server plugin](/components/oauthserver-plugin.md) (PR #34, v2.2.0; MCP part PR #35, v2.3.0) and the decisions [OAuth tokens hashed](/decisions/oauth-tokens-hashed.md), [public endpoints](/decisions/public-endpoints.md), [MCP in the OAuth server](/decisions/mcp-in-oauthserver.md).
+* **Update**: [Plugin](/concepts/plugin.md) names `ExpiringPlugin` and `Router.HandlePublic`; [roadmap](/initiatives/roadmap.md) and [two-factor](/initiatives/twofactor.md) carry the releases v2.1.0 to v2.3.0; [examples/basic](/components/example-basic.md) mentions its OAuth steps.
 * **Update**: [Documentation](/processes/documentation.md) names the skills in `.claude/skills/` and `make okf`.
 * **Initialization**: Created the bundle from the code on main (`3533fb0`), AGENTS.md, README, the wiki and the commit history: [overview](/overview.md), [components](/components/), [concepts](/concepts/), [decisions](/decisions/), [processes](/processes/) and [initiatives](/initiatives/).

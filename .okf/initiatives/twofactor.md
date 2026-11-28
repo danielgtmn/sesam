@@ -1,9 +1,9 @@
 ---
 type: Initiative
 title: "Two-factor sign-in (#13)"
-description: "Authenticator apps and backup codes as a second step; merged in PR #29, not yet in a release."
+description: "Authenticator apps and backup codes as a second step; merged in PR #29, released in v2.1.0."
 tags: [initiative, twofactor]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:58Z }
 stale_after: 2027-02-28
 sources:
   - id: c-7a4939e
@@ -21,8 +21,8 @@ sources:
 
 Done: merged into main as commit `7a4939e` (PR #29, closes #13), tested on
 memory, SQLite and Postgres, with curl steps in `examples/basic`.[^pr-29]
-At the time of writing, no release after v2.0.0 has been cut, so apps get it
-with the next release ([releasing](/processes/release.md)).
+Released in v2.1.0 ([releasing](/processes/release.md)); gpanel adopts it in
+ownpanel#36.
 
 # Result
 
