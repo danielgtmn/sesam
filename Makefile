@@ -1,4 +1,4 @@
-.PHONY: test test-postgres postgres postgres-stop lint
+.PHONY: test test-postgres postgres postgres-stop lint okf
 
 # Unit tests on memory and SQLite; the Postgres tests skip.
 # internal/v1compat is a module of its own (it imports sesam v1).
@@ -22,3 +22,7 @@ postgres-stop:
 
 lint:
 	shellcheck scripts/*.sh && scripts/commit-type_test.sh && go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+# The knowledge bundle in .okf/ (Open Knowledge Format), see AGENTS.md.
+okf:
+	uv run .claude/skills/okf-validate/scripts/okf_validate.py .okf --strict
