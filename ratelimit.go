@@ -101,15 +101,7 @@ func (a *Auth) CreateVerification(ctx context.Context, purpose, identifier strin
 // returns its identifier. A token works only once, even when two requests
 // use it at the same moment. Unknown or expired tokens give ErrInvalidToken.
 func (a *Auth) ConsumeVerification(ctx context.Context, purpose, token string) (string, error) {
-	if token == "" || len(token) > 256 {
-		return "", ErrInvalidToken
-	}
-	id := HashToken(token)
-	where := ablage.And(ablage.Eq("id", id), ablage.Eq("purpose", purpose), ablage.Gt("expires_at", a.Now()))
-	r, err := a.r.verifications.First(ctx, ablage.Query{Where: where})
-	if errors.Is(err, ablage.ErrNotFound) {
-		return "", ErrInvalidToken
-	}
+	identifier, where, err := a.verification(ctx, purpose, token)
 	if err != nil {
 		return "", err
 	}
@@ -121,5 +113,28 @@ func (a *Auth) ConsumeVerification(ctx context.Context, purpose, token string) (
 	if n != 1 {
 		return "", ErrInvalidToken
 	}
-	return r.Identifier, nil
+	return identifier, nil
+}
+
+// CheckVerification returns the identifier of a one-time token for purpose
+// without using it up, e.g. to count attempts per user before the token is
+// consumed. Unknown or expired tokens give ErrInvalidToken.
+func (a *Auth) CheckVerification(ctx context.Context, purpose, token string) (string, error) {
+	identifier, _, err := a.verification(ctx, purpose, token)
+	return identifier, err
+}
+
+func (a *Auth) verification(ctx context.Context, purpose, token string) (string, ablage.Cond, error) {
+	if token == "" || len(token) > 256 {
+		return "", ablage.Cond{}, ErrInvalidToken
+	}
+	where := ablage.And(ablage.Eq("id", HashToken(token)), ablage.Eq("purpose", purpose), ablage.Gt("expires_at", a.Now()))
+	r, err := a.r.verifications.First(ctx, ablage.Query{Where: where})
+	if errors.Is(err, ablage.ErrNotFound) {
+		return "", ablage.Cond{}, ErrInvalidToken
+	}
+	if err != nil {
+		return "", ablage.Cond{}, err
+	}
+	return r.Identifier, where, nil
 }

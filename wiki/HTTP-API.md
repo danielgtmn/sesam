@@ -30,6 +30,12 @@ with the matching status; `error` is a sentence to show, `code` is stable. Too m
 | `POST` | `/request-password-reset` | `{"email"}` | `204`, also for unknown addresses; `404 reset_disabled` when reset is not offered |
 | `POST` | `/reset-password` | `{"token", "password"}` | `204`; `400 invalid_token` |
 
+A sign-in that needs another step (e.g. a two-factor code) answers `202` with `{"error", "code"}` and a short-lived HttpOnly cookie instead of the session; see [[Two-factor sign-in|Two-Factor]].
+
+## Two-factor plugin
+
+See [[Two-factor sign-in|Two-Factor#endpoints]]: `GET /two-factor`, `POST /two-factor/setup`, `/enable`, `/disable`, `/backup-codes`, `/verify`.
+
 ## Objects
 
 ```json

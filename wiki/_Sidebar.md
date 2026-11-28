@@ -10,6 +10,7 @@
 **Using sesam**
 
 - [[Password|Password]]
+- [[Two-factor sign-in|Two-Factor]]
 - [[HTTP API|HTTP-API]]
 - [[Databases|Databases]]
 

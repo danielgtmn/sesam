@@ -28,9 +28,9 @@ if cur, ok := sesam.FromContext(r.Context()); ok {
 
 ## Status
 
-**Early.** The core and the password plugin work and are tested on SQLite,
+**Early.** The core, the password plugin and two-factor sign-in work and are tested on SQLite,
 Postgres and memory. The API may still
-change before 1.0. Two-factor sign-in, passkeys, organizations and sign-in
+change before 1.0. Passkeys, organizations and sign-in
 with other services are planned (see the [roadmap](https://github.com/danielgtmn/sesam/wiki/Roadmap)).
 
 ## What you get
@@ -59,6 +59,7 @@ with other services are planned (see the [roadmap](https://github.com/danielgtmn
 |---|---|
 | `github.com/danielgtmn/sesam/v2` | the core |
 | `…/v2/plugins/password` | e-mail or username and password |
+| `…/v2/plugins/twofactor` | second step at sign-in: authenticator app codes and backup codes |
 | `github.com/danielgtmn/ablage/sqlstore` | SQLite and Postgres |
 | `github.com/danielgtmn/ablage/memstore` | in memory, for tests |
 

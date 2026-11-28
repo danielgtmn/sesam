@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // HandlerFunc is an endpoint of a plugin. A returned *Error or
@@ -86,12 +87,16 @@ func (a *Auth) CheckRequest(r *http.Request) error {
 // WriteError answers with the status and message of err (see HandlerFunc).
 func (a *Auth) WriteError(w http.ResponseWriter, r *http.Request, err error) {
 	var rl *RateLimitError
+	var step *StepRequiredError
 	var e *Error
 	switch {
 	case errors.As(err, &rl):
 		secs := int(rl.RetryAfter.Seconds() + 0.999)
 		w.Header().Set("Retry-After", strconv.Itoa(max(secs, 1)))
 		WriteJSON(w, http.StatusTooManyRequests, map[string]string{"error": rl.Error(), "code": ErrRateLimited.Code})
+	case errors.As(err, &step):
+		a.SetPendingCookie(w, step.Token, step.TTL)
+		WriteJSON(w, http.StatusAccepted, map[string]string{"error": step.Err.Message, "code": step.Err.Code})
 	case errors.As(err, &e) && e.Status != 0:
 		WriteJSON(w, e.Status, map[string]string{"error": e.Message, "code": e.Code})
 	default:
@@ -163,6 +168,39 @@ func (a *Auth) ClearSessionCookie(w http.ResponseWriter) {
 // SessionToken returns the token from the request's session cookie.
 func (a *Auth) SessionToken(r *http.Request) string {
 	c, err := r.Cookie(a.CookieName())
+	if err != nil {
+		return ""
+	}
+	return c.Value
+}
+
+// pendingCookieName is the name of the cookie of a sign-in that waits for
+// another step (see StepRequiredError).
+func (a *Auth) pendingCookieName() string { return a.CookieName() + "_pending" }
+
+// SetPendingCookie sends the token of a sign-in that waits for another step
+// as an HttpOnly cookie that lasts ttl. WriteError does this for a
+// *StepRequiredError.
+func (a *Auth) SetPendingCookie(w http.ResponseWriter, token string, ttl time.Duration) {
+	http.SetCookie(w, &http.Cookie{
+		Name: a.pendingCookieName(), Value: token, Path: "/",
+		MaxAge:   max(int(ttl.Seconds()), 1),
+		HttpOnly: true, Secure: a.secure, SameSite: a.cfg.Cookie.SameSite,
+	})
+}
+
+// ClearPendingCookie removes the cookie of a waiting sign-in, e.g. once the
+// step is done.
+func (a *Auth) ClearPendingCookie(w http.ResponseWriter) {
+	http.SetCookie(w, &http.Cookie{
+		Name: a.pendingCookieName(), Value: "", Path: "/", MaxAge: -1,
+		HttpOnly: true, Secure: a.secure, SameSite: a.cfg.Cookie.SameSite,
+	})
+}
+
+// PendingToken returns the token of the request's waiting sign-in, or "".
+func (a *Auth) PendingToken(r *http.Request) string {
+	c, err := r.Cookie(a.pendingCookieName())
 	if err != nil {
 		return ""
 	}
