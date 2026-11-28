@@ -15,6 +15,13 @@ What sesam does, and what remains the app's job.
 - The cookie is `HttpOnly`, `SameSite=Lax` by default, `Path=/`, and with https `Secure` with the `__Host-` prefix (no `Domain`, so subdomains cannot set or read it).
 - Sessions end after an idle time (3 days) and a maximum lifetime (30 days). Changing a password ends the other sessions; setting or resetting it ends all of them.
 
+## Two-factor sign-in
+
+- With the [[two-factor plugin|Two-Factor]] on, a right password creates no session: the sign-in waits up to 5 minutes for a code, identified by a one-time token in an HttpOnly cookie (only its SHA-256 is stored).
+- The authenticator app secret is stored encrypted (AES-256-GCM via panzerschrank, bound to the user, so a copied value does not open for another user) with a key the app keeps outside the database. **Back the key up separately**; losing it locks those people out until an admin resets their two-factor sign-in.
+- Every app code and backup code works once. Backup codes have 80 bits and are stored as SHA-256. Wrong codes are limited to 5 per person in 15 minutes.
+- Turning it off needs a code, not only a session.
+
 ## Requests from other sites
 
 Changing requests to the endpoints (and changing requests with a session cookie through `Middleware`) are refused when the browser says they come from another origin (`Origin`, or `Sec-Fetch-Site: cross-site`). With `RequireHeader`, they also need a custom header that other sites cannot set. Your own changing endpoints outside `Middleware` can use `auth.CheckRequest(r)`.
@@ -34,6 +41,5 @@ Reset links carry 32 random bytes; only the SHA-256 is stored. They expire (1 ho
 
 ## Known gaps
 
-- No second sign-in step yet (planned: two-factor plugin).
 - E-mail addresses are not confirmed at sign-up yet; only a password reset marks them verified.
 - No check of passwords against lists of leaked passwords.

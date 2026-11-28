@@ -62,8 +62,8 @@ err = a.Store().Tx(ctx, func(tx ablage.Store) error {                           
 | `a.Accounts()` | The repository of `sesam.Account`: ways to sign in, e.g. the password hash (provider `credential`). |
 | `a.Store()` | The store, for the plugin's own tables. |
 | `a.Limit(ctx, key, max, window)` / `a.UndoLimit` / `a.ResetLimit` | Stored attempt limits. `UndoLimit` takes back one attempt (a success that must not count), `ResetLimit` forgets them all. |
-| `a.CreateVerification` / `a.ConsumeVerification` | One-time tokens that work exactly once. |
-| `a.AddHooks(sesam.Hooks{…})` | E.g. `BeforeSignIn` to demand a second step. |
+| `a.CreateVerification` / `a.ConsumeVerification` / `a.CheckVerification` | One-time tokens that work exactly once; `CheckVerification` reads one without using it up. |
+| `a.AddHooks(sesam.Hooks{…})` | E.g. `BeforeSignIn` to demand a second step: return a `*sesam.StepRequiredError` with a one-time token; `Handler` answers `202` and sets it as a cookie, which the plugin's own endpoint reads with `a.PendingToken(r)` (see `plugins/twofactor`). |
 | `sesam.NewID`, `NewToken`, `HashToken` | Random ids, secrets, and the hash to store instead of a secret. |
 | `sesam.ReadJSON`, `WriteJSON`, `a.SessionFromRequest`, `a.SetSessionCookie`, `a.Meta` | For endpoints. |
 

@@ -64,3 +64,22 @@ func (e *RateLimitError) Error() string {
 }
 
 func (e *RateLimitError) Is(target error) bool { return target == ErrRateLimited }
+
+// StepRequiredError is returned by a BeforeSignIn hook when the person
+// proved who they are but must take another step before a session is
+// created, e.g. enter a code from an authenticator app. Token identifies
+// the sign-in that waits for the step; the plugin that asked for the step
+// finishes it, usually through an endpoint of its own that reads the token
+// with PendingToken.
+//
+// Handler answers it with 202 Accepted, the code and message of Err, and
+// sets Token as a short-lived HttpOnly cookie, so a browser never sees it.
+// Go callers get the token here. errors.Is matches Err.
+type StepRequiredError struct {
+	Err   *Error        // what the person reads, e.g. "Enter the code from your authenticator app."
+	Token string        // one-time token of the waiting sign-in
+	TTL   time.Duration // how long Token works
+}
+
+func (e *StepRequiredError) Error() string { return e.Err.Message }
+func (e *StepRequiredError) Unwrap() error { return e.Err }

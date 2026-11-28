@@ -1,11 +1,20 @@
 // Command basic is a minimal app with sesam: SQLite, e-mail and password,
-// and one page that needs a signed-in user.
+// two-factor sign-in, and one page that needs a signed-in user.
 //
 //	go run ./examples/basic                       # http://localhost:8080
 //	curl -c jar -H 'Content-Type: application/json' \
 //	  -d '{"email":"anna@example.com","password":"a long password"}' \
 //	  localhost:8080/api/auth/sign-up
 //	curl -b jar localhost:8080/me
+//
+// Two-factor sign-in (add the "uri" to an authenticator app, then send its
+// code):
+//
+//	curl -b jar -X POST -H 'Content-Type: application/json' localhost:8080/api/auth/two-factor/setup
+//	curl -b jar -H 'Content-Type: application/json' -d '{"code":"123456"}' localhost:8080/api/auth/two-factor/enable
+//
+// From then on /sign-in answers 202 "two_factor_required"; send the code to
+// /api/auth/two-factor/verify with the same cookie jar (-b jar -c jar).
 package main
 
 import (
@@ -19,9 +28,11 @@ import (
 	_ "modernc.org/sqlite"
 
 	"github.com/danielgtmn/ablage/sqlstore"
+	"github.com/danielgtmn/panzerschrank"
 
 	"github.com/danielgtmn/sesam/v2"
 	"github.com/danielgtmn/sesam/v2/plugins/password"
+	"github.com/danielgtmn/sesam/v2/plugins/twofactor"
 )
 
 // logEmail prints mails instead of sending them. A real app delivers them
@@ -34,6 +45,7 @@ func logEmail(_ context.Context, e sesam.Email) error {
 func main() {
 	addr := flag.String("addr", "localhost:8080", "listen address")
 	file := flag.String("db", "basic.db", "SQLite file")
+	keyFile := flag.String("key", "basic.key", "key that encrypts two-factor secrets (created if missing); back it up apart from the database")
 	flag.Parse()
 
 	db, err := sql.Open("sqlite", *file+"?_pragma=foreign_keys(1)&_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_txlock=immediate")
@@ -48,7 +60,12 @@ func main() {
 	pw := password.New(password.Options{
 		ResetURL: func(token string) string { return base + "/reset?token=" + token },
 	})
-	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw}})
+	box, err := panzerschrank.OpenKeyFile(*keyFile)
+	if err != nil {
+		log.Fatal(err)
+	}
+	tf := twofactor.New(twofactor.Options{Box: box, Issuer: "sesam example"})
+	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw, tf}})
 	if err != nil {
 		log.Fatal(err)
 	}
