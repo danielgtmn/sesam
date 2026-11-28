@@ -142,10 +142,9 @@ func setup(t *testing.T, db ablage.Store, mod func(*oauthserver.Options)) *env {
 	mux := http.NewServeMux()
 	mux.Handle("/api/auth/", a.Handler())
 	mux.Handle("GET "+e.oa.MetadataPath(), e.oa.Metadata())
-	mux.Handle("/mcp", e.oa.Protect(oauthserver.ProtectOptions{
-		Resource: e.mcp, Scopes: []string{"projects:read"},
-		ResourceMetadata: e.srv.URL + "/.well-known/oauth-protected-resource/mcp",
-	})(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	mcp := oauthserver.ProtectOptions{Resource: e.mcp, Scopes: []string{"projects:read"}, Name: "Projects"}
+	mux.Handle("GET "+e.oa.ResourceMetadataPath(e.mcp), e.oa.ResourceMetadata(mcp))
+	mux.Handle("/mcp", e.oa.Protect(mcp)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		acc, _ := oauthserver.AccessFromContext(r.Context())
 		sesam.WriteJSON(w, 200, map[string]any{"email": acc.User.Email, "client": acc.ClientID, "scopes": acc.Scopes})
 	})))

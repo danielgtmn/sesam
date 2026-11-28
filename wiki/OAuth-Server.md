@@ -1,6 +1,6 @@
 # OAuth server
 
-`github.com/danielgtmn/sesam/v2/plugins/oauthserver` makes the app an **OAuth 2.1 authorization server**: other programs (MCP clients like Claude or Cursor, command-line tools, other apps) get access on behalf of a signed-in person, after the person agreed. Sign-in for MCP servers ([#31](https://github.com/danielgtmn/sesam/issues/31)) and OpenID Connect build on it.
+`github.com/danielgtmn/sesam/v2/plugins/oauthserver` makes the app an **OAuth 2.1 authorization server**: other programs (MCP clients like Claude or Cursor, command-line tools, other apps) get access on behalf of a signed-in person, after the person agreed. It is also what remote MCP servers need (see [MCP servers](#mcp-servers)); OpenID Connect will build on it.
 
 ```go
 oa := oauthserver.New(oauthserver.Options{
@@ -13,13 +13,27 @@ auth, err := sesam.New(sesam.Config{…, Plugins: []sesam.Plugin{pw, oa}})
 
 mux.Handle("/api/auth/", auth.Handler())
 mux.Handle("GET "+oa.MetadataPath(), oa.Metadata()) // /.well-known/oauth-authorization-server
-mux.Handle("/mcp", oa.Protect(oauthserver.ProtectOptions{
-    Resource: "https://app.example.com/mcp",
-    Scopes:   []string{"projects:read"},
-})(mcpHandler))
+mcp := oauthserver.ProtectOptions{Resource: "https://app.example.com/mcp", Scopes: []string{"projects:read"}}
+mux.Handle("GET "+oa.ResourceMetadataPath(mcp.Resource), oa.ResourceMetadata(mcp)) // /.well-known/oauth-protected-resource/mcp
+mux.Handle("/mcp", oa.Protect(mcp)(mcpHandler))
 ```
 
 In a handler behind `Protect`: `acc, _ := oauthserver.AccessFromContext(r.Context())` gives the user, the program (`ClientID`) and the scopes.
+
+## MCP servers
+
+The setup above is a complete [MCP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization) setup for a remote (HTTP) MCP server. An MCP client that only knows the address of your MCP server:
+
+1. calls it without a token and gets `401` with `WWW-Authenticate: Bearer resource_metadata="https://app.example.com/.well-known/oauth-protected-resource/mcp", scope="projects:read"`;
+2. reads that **protected resource metadata** (RFC 9728, served by `ResourceMetadata`): the resource, this server as its authorization server, the scopes;
+3. reads the **authorization server metadata** (`Metadata`) and signs in as described below, identifying itself by its client metadata document (or, if `AllowRegistration` is on, by registering), with PKCE and `resource` set to your MCP address;
+4. sends every MCP request with `Authorization: Bearer …`.
+
+`ProtectOptions.Scopes` are what `Protect` requires and what the metadata lists as `scopes_supported`; `Name` and `DocumentationURL` describe the resource there. `ResourceMetadataPath` follows RFC 9728 (the resource's path after `/.well-known/oauth-protected-resource`); clients that find nothing there try `/.well-known/oauth-protected-resource` itself, so with a single resource mount it there too.
+
+To accept the app's own tokens as well (e.g. personal access tokens that existed before), check those first and hand the request to `Protect` only if there is none.
+
+Local MCP servers (stdio) do not use OAuth; they take credentials from the environment.
 
 ## How it goes
 
@@ -78,7 +92,7 @@ Return addresses: https, `http` on the own computer (`127.0.0.1`, `[::1]`, `loca
 - People see their grants (`GET /oauth2/consents`) and withdraw one (`POST /oauth2/consents/revoke {"client_id"}`), which also revokes its tokens.
 - `auth.DeleteExpired` removes expired codes, requests and tokens.
 
-`Protect` answers `401` with `WWW-Authenticate: Bearer …` without or with an invalid token, and `403 insufficient_scope` naming all needed scopes. Set `ResourceMetadata` to the address of the resource's metadata document (RFC 9728) so programs can find the server; MCP needs it.
+`Protect` answers `401` with `WWW-Authenticate: Bearer …` without or with an invalid token, and `403 insufficient_scope` naming all needed scopes. For a `Resource` the challenge names its metadata document (see [MCP servers](#mcp-servers)); `ProtectOptions.ResourceMetadata` overrides the address.
 
 ## Endpoints
 

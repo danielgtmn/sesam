@@ -105,7 +105,9 @@ func main() {
 		sesam.WriteJSON(w, http.StatusOK, cur.User)
 	})))
 	mux.Handle("GET "+oa.MetadataPath(), oa.Metadata())
-	protect := oa.Protect(oauthserver.ProtectOptions{Resource: api, Scopes: []string{"projects:read"}})
+	apiRes := oauthserver.ProtectOptions{Resource: api, Scopes: []string{"projects:read"}, Name: "Example API"}
+	mux.Handle("GET "+oa.ResourceMetadataPath(api), oa.ResourceMetadata(apiRes))
+	protect := oa.Protect(apiRes)
 	mux.Handle("GET /api/projects", protect(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		acc, _ := oauthserver.AccessFromContext(r.Context())
 		sesam.WriteJSON(w, http.StatusOK, map[string]any{"owner": acc.User.Email, "projects": []string{"website", "shop"}})

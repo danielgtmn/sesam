@@ -29,6 +29,7 @@ What sesam does, and what remains the app's job.
 - Tokens are bound to one resource (RFC 8707) and accepted only there. Return addresses must be registered (https, the own computer on any port, or private schemes); `iss` is sent with every answer (RFC 9207).
 - Client documents (client ids that are https addresses) are fetched only from public addresses, without redirects, at most 5 KiB, within 5 seconds, so a client id cannot reach into the app's network.
 - Names and logos of programs that describe or register themselves are not checked: the consent page should show the host of the client id and of the return address.
+- Protected resource metadata (RFC 9728) only names the resource, this server and scopes; it holds nothing secret and allows CORS.
 - Public endpoints (token, revoke, introspect, register) skip the origin check and allow CORS without credentials; they never use the session cookie.
 
 ## Requests from other sites

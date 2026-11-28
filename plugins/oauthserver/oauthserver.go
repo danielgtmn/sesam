@@ -10,7 +10,13 @@
 //	})
 //	auth, _ := sesam.New(sesam.Config{…, Plugins: []sesam.Plugin{pw, oa}})
 //	mux.Handle("GET "+oa.MetadataPath(), oa.Metadata())
-//	mux.Handle("/mcp", oa.Protect(oauthserver.ProtectOptions{Resource: "https://app.example.com/mcp"})(mcpHandler))
+//	mcp := oauthserver.ProtectOptions{Resource: "https://app.example.com/mcp", Scopes: []string{"projects:read"}}
+//	mux.Handle("GET "+oa.ResourceMetadataPath(mcp.Resource), oa.ResourceMetadata(mcp))
+//	mux.Handle("/mcp", oa.Protect(mcp)(mcpHandler))
+//
+// That is all an MCP server needs (MCP authorization, 2026-07-28): a
+// request without a token gets 401 naming the resource metadata, which
+// names this server, whose metadata names the endpoints.
 //
 // Only the authorization code flow with PKCE (S256) is offered, as OAuth
 // 2.1 asks. Access and refresh tokens are random and stored as SHA-256

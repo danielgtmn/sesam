@@ -60,7 +60,7 @@ with other services are planned (see the [roadmap](https://github.com/danielgtmn
 | `github.com/danielgtmn/sesam/v2` | the core |
 | `…/v2/plugins/password` | e-mail or username and password |
 | `…/v2/plugins/twofactor` | second step at sign-in: authenticator app codes and backup codes |
-| `…/v2/plugins/oauthserver` | OAuth 2.1 server: other programs (e.g. MCP clients) get access on behalf of a person |
+| `…/v2/plugins/oauthserver` | OAuth 2.1 server: other programs get access on behalf of a person; sign-in for MCP servers |
 | `github.com/danielgtmn/ablage/sqlstore` | SQLite and Postgres |
 | `github.com/danielgtmn/ablage/memstore` | in memory, for tests |
 
