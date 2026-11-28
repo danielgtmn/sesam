@@ -346,10 +346,16 @@ type ProtectOptions struct {
 	// Scopes every request needs; missing ones answer 403
 	// insufficient_scope naming all of them.
 	Scopes []string
-	// ResourceMetadata, if set, is the address of the resource's metadata
-	// document (RFC 9728), named in WWW-Authenticate so programs find the
-	// authorization server. MCP servers need it.
+	// ResourceMetadata is the address of the resource's metadata document
+	// (RFC 9728), named in WWW-Authenticate so programs find the
+	// authorization server; MCP clients need it. Default for a Resource:
+	// where ResourceMetadataPath puts it, so serve ResourceMetadata there.
 	ResourceMetadata string
+
+	// Name and DocumentationURL describe the resource in its metadata
+	// document (resource_name, resource_documentation). Optional.
+	Name             string
+	DocumentationURL string
 }
 
 type accessKey struct{}
@@ -365,6 +371,9 @@ func AccessFromContext(ctx context.Context) (Access, bool) {
 // 403 for missing scopes) with a WWW-Authenticate challenge (RFC 6750).
 // Tokens in the query string are not accepted.
 func (p *Plugin) Protect(o ProtectOptions) func(http.Handler) http.Handler {
+	if o.ResourceMetadata == "" && o.Resource != "" {
+		o.ResourceMetadata = resourceMetadataURL(o.Resource)
+	}
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			token, ok := bearer(r)
