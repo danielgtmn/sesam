@@ -1,6 +1,6 @@
 // Command basic is a minimal app with sesam: SQLite, e-mail and password,
-// two-factor sign-in, one page that needs a signed-in user, and an API
-// that other programs reach with OAuth.
+// two-factor sign-in, organizations, one page that needs a signed-in user,
+// and an API that other programs reach with OAuth.
 //
 //	go run ./examples/basic                       # http://localhost:8080
 //	curl -c jar -H 'Content-Type: application/json' \
@@ -16,6 +16,15 @@
 //
 // From then on /sign-in answers 202 "two_factor_required"; send the code to
 // /api/auth/two-factor/verify with the same cookie jar (-b jar -c jar).
+//
+// Organizations: create one, invite someone (the link is printed in the
+// log), and create a project in the active organization, which needs the
+// role owner or admin:
+//
+//	curl -b jar -H 'Content-Type: application/json' -d '{"name":"Acme","slug":"acme"}' localhost:8080/api/auth/organization/create
+//	curl -b jar -H 'Content-Type: application/json' -d '{"organization_id":"…"}' localhost:8080/api/auth/organization/set-active
+//	curl -b jar -H 'Content-Type: application/json' -d '{"email":"ben@example.com","roles":["admin"]}' localhost:8080/api/auth/organization/invite
+//	curl -b jar -X POST localhost:8080/projects
 //
 // OAuth: a program registers itself, sends the person to
 // /api/auth/oauth2/authorize, gets a code back and exchanges it for an
@@ -40,6 +49,7 @@ import (
 
 	"github.com/danielgtmn/sesam/v2"
 	"github.com/danielgtmn/sesam/v2/plugins/oauthserver"
+	"github.com/danielgtmn/sesam/v2/plugins/organization"
 	"github.com/danielgtmn/sesam/v2/plugins/password"
 	"github.com/danielgtmn/sesam/v2/plugins/twofactor"
 )
@@ -82,7 +92,15 @@ func main() {
 		Resources:         []string{api},
 		AllowRegistration: true,
 	})
-	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw, tf, oa}})
+	// The app's own permission: owners and admins may create projects.
+	roles := organization.DefaultRoles()
+	roles[organization.RoleOwner]["project"] = []string{"create"}
+	roles[organization.RoleAdmin]["project"] = []string{"create"}
+	org := organization.New(organization.Options{
+		Roles:         roles,
+		InvitationURL: func(token string) string { return base + "/invite?token=" + token },
+	})
+	auth, err := sesam.New(sesam.Config{Store: store, BaseURL: base, SendEmail: logEmail, Plugins: []sesam.Plugin{pw, tf, oa, org}})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -103,6 +121,20 @@ func main() {
 	mux.Handle("GET /me", auth.RequireSession(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		cur, _ := sesam.FromContext(r.Context())
 		sesam.WriteJSON(w, http.StatusOK, cur.User)
+	})))
+	mux.Handle("POST /projects", auth.RequireSession(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		cur, _ := sesam.FromContext(r.Context())
+		act, err := org.Active(r.Context(), cur.Session)
+		switch {
+		case err != nil:
+			auth.WriteError(w, r, err)
+		case act.Organization == nil:
+			auth.WriteError(w, r, organization.ErrNoActiveOrganization)
+		case !org.RolesHave(act.Roles, organization.Permissions{"project": {"create"}}):
+			auth.WriteError(w, r, organization.ErrForbidden)
+		default:
+			sesam.WriteJSON(w, http.StatusCreated, map[string]string{"organization": act.Organization.Name, "project": "new project"})
+		}
 	})))
 	mux.Handle("GET "+oa.MetadataPath(), oa.Metadata())
 	apiRes := oauthserver.ProtectOptions{Resource: api, Scopes: []string{"projects:read"}, Name: "Example API"}

@@ -12,7 +12,9 @@ tokens, hooks, HTTP endpoints), each way of signing in as a plugin, and the
 data in the app's own database through
 [ablage](https://github.com/danielgtmn/ablage) (`~/Development/ablage`
 locally), a separate module of the same maintainer. It answers "who is
-this?"; what a person may do is decided by the app. The first app using it
+this?"; what a person may do is decided by the app, except inside
+organizations, where `plugins/organization` checks roles and permissions
+(see `.okf/decisions/organization-permissions.md`). The first app using it
 is gpanel ([ownpanel](https://github.com/danielgtmn/ownpanel)).
 
 ## Layout
@@ -24,6 +26,7 @@ is gpanel ([ownpanel](https://github.com/danielgtmn/ownpanel)).
 plugins/password/      sign-in with e-mail or username and password
 plugins/twofactor/     second step at sign-in: authenticator app codes, backup codes
 plugins/oauthserver/   OAuth 2.1 authorization server (codes + PKCE, hashed tokens, CIMD)
+plugins/organization/  organizations: members, roles and permissions, invitations, teams, nesting
 internal/v1compat/     own module: databases made by sesam v1.0.0 keep working
 internal/argon/        argon2id hashing (same format as gpanel)
 examples/basic/        a minimal app with SQLite
@@ -33,7 +36,7 @@ wiki/                  documentation (synced to the GitHub wiki)
 scripts/               commit-type.sh (Conventional Commits check) and its test
 ```
 
-Later: more plugins under `plugins/` (passkeys, organizations,
+Later: more plugins under `plugins/` (passkeys,
 sign-in with other services) and their service definitions under
 `providers/` (Google, Microsoft, …). See wiki/Roadmap.md.
 

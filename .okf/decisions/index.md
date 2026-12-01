@@ -10,6 +10,7 @@
 * [Migrate only adds; old databases keep working](migrate-only-adds.md) - Migrate creates tables, fields and indexes but never renames or drops a released field; sesam 1.x data stays readable.
 * [MCP support lives in the OAuth server plugin](mcp-in-oauthserver.md) - Protected resource metadata and the MCP challenge are part of plugins/oauthserver instead of a separate plugins/mcp.
 * [OAuth tokens are random and stored hashed, not JWTs](oauth-tokens-hashed.md) - Access and refresh tokens are opaque random strings stored as SHA-256, like sessions; other servers check them by introspection.
+* [The organization plugin checks permissions](organization-permissions.md) - Inside organizations sesam decides what a member may do, with roles that grant permissions the app can extend; elsewhere the app still decides.
 * [Plugins depend inward and cooperate through hooks](plugins-depend-inward.md) - Plugins import the core; the core never imports a plugin; plugins never import each other.
 * [Public endpoints skip the origin check and allow CORS](public-endpoints.md) - Router.HandlePublic registers endpoints any site may call, without cookies; used for OAuth token, revocation, introspection and registration.
 * [Release by hand from main](release-from-main.md) - Releases are started manually on main; the version comes from the Conventional Commits since the last tag.

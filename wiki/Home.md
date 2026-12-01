@@ -10,9 +10,10 @@ What it does today:
 - **Sign-in with a password**, with attempt limits, password change and reset by e-mail link.
 - **Sessions** in a secure cookie, ending after a time without use and after a maximum lifetime. People can see and end their sessions.
 - **SQLite and Postgres**, through the driver your app already uses.
+- **Organizations** with members, roles and permissions, invitations, teams and organizations inside organizations.
 - **Hooks** to react to or refuse sign-ups, sign-ins and deletions.
 
-sesam answers "who is this?". What that person may do is decided by your app.
+sesam answers "who is this?". What that person may do is decided by your app; the organization plugin helps with roles and permissions inside organizations.
 
 ## Status
 
@@ -25,6 +26,7 @@ sesam is **early**. What exists is tested on every supported database, but the A
 - [[Password|Password]]: the password plugin
 - [[Two-factor sign-in|Two-Factor]]: codes from an authenticator app and backup codes
 - [[OAuth server|OAuth-Server]]: other programs get access on behalf of a person
+- [[Organizations|Organizations]]: members, roles and permissions, invitations, teams, nesting
 - [[HTTP API|HTTP-API]]: the endpoints
 - [[Databases|Databases]]: SQLite, Postgres, tables and migrations
 - [[Writing Plugins|Writing-Plugins]]

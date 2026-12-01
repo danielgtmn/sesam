@@ -18,7 +18,7 @@ sources:
 # Overview
 
 sesam answers "who is this?" for a Go app; what a person may do is left to
-the app. It follows the idea of Better Auth: a small core (users, sessions,
+the app, except inside organizations ([decision](/decisions/organization-permissions.md)). It follows the idea of Better Auth: a small core (users, sessions,
 cookies, attempt limits, one-time tokens, hooks, HTTP endpoints), every way
 of signing in as a plugin, and all data stored in the app's database through
 [ablage](https://github.com/danielgtmn/ablage).[^readme-md] The repository is
