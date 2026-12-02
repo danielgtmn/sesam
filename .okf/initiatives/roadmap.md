@@ -17,6 +17,7 @@ sources:
 - [Password plugin](/components/password-plugin.md)
 - [Two-factor](/initiatives/twofactor.md) (#13, v2.1.0)
 - [OAuth 2.1 server](/components/oauthserver-plugin.md) (#30, v2.2.0) with sign-in for MCP servers (#31, v2.3.0)
+- [Organizations](/components/organization-plugin.md) (#17), not released yet
 - [gpanel signs in through sesam](/initiatives/gpanel-adoption.md) (ownpanel#81)
 
 # Next
@@ -29,7 +30,7 @@ sources:
 
 Passkeys (`plugins/passkey`), sign-in with other services (`plugins/oauth`
 with `providers/google`, `providers/microsoft`, `providers/github`),
-organizations with roles (`plugins/organization`), sign-in by e-mail code or
+sign-in by e-mail code or
 link, a JavaScript client and UI, MySQL (a store in ablage), OpenID Connect
 on top of the OAuth server.[^wiki-roadmap-md]
 

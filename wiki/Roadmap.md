@@ -7,6 +7,7 @@
 - Password plugin: e-mail or username, sign-up (can be turned off), change, reset by e-mail link, importing argon2id hashes
 - Two-factor sign-in: authenticator apps and backup codes ([#13](https://github.com/danielgtmn/sesam/issues/13))
 - OAuth 2.1 server: other programs get access on behalf of a person ([#30](https://github.com/danielgtmn/sesam/issues/30)), including sign-in for MCP servers ([#31](https://github.com/danielgtmn/sesam/issues/31))
+- Organizations with members, roles and permissions, invitations, teams, also nested (`plugins/organization`, [#17](https://github.com/danielgtmn/sesam/issues/17))
 - gpanel signs in through sesam ([ownpanel#81](https://github.com/danielgtmn/ownpanel/pull/81))
 
 Every item below has an [issue](https://github.com/danielgtmn/sesam/issues).
@@ -21,7 +22,6 @@ Every item below has an [issue](https://github.com/danielgtmn/sesam/issues).
 
 - Passkeys (`plugins/passkey`)
 - Sign-in with other services (`plugins/oauth` with `providers/google`, `providers/microsoft`, `providers/github`, …)
-- Organizations with members and roles, also nested (`plugins/organization`)
 - Sign-in by e-mail code or link
 - A JavaScript client and UI components
 - MySQL (a store in ablage)
