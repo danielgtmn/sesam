@@ -8,7 +8,7 @@ go 1.26.0
 replace github.com/danielgtmn/sesam/v2 => ../..
 
 require (
-	github.com/danielgtmn/ablage v0.2.0
+	github.com/danielgtmn/ablage v0.3.0
 	github.com/danielgtmn/sesam v1.0.0
 	github.com/danielgtmn/sesam/v2 v2.0.0
 	github.com/jackc/pgx/v5 v5.13.0

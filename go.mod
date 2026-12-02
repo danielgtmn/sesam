@@ -11,7 +11,7 @@ require (
 require github.com/danielgtmn/panzerschrank v0.1.0
 
 require (
-	github.com/danielgtmn/ablage v0.2.0
+	github.com/danielgtmn/ablage v0.3.0
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
