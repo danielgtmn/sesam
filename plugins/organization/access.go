@@ -7,9 +7,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 // Permissions are actions on resources, e.g.

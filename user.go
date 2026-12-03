@@ -9,7 +9,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 )
 
 // User is a person who can sign in. Email and Username are optional, but a

@@ -3,14 +3,14 @@ type: Decision
 title: "Release by hand from main"
 description: "Releases are started manually on main; the version comes from the Conventional Commits since the last tag."
 tags: [decision, release, ci]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: github-workflows-release-yml
-    resource: https://github.com/danielgtmn/sesam/blob/main/.github/workflows/release.yml
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/.github/workflows/release.yml
     title: "release workflow"
   - id: c-957eaed
-    resource: https://github.com/danielgtmn/sesam/commit/957eaed
+    resource: https://github.com/ownlabs-dev/sesam/commit/957eaed
     title: "ci: release by hand from main instead of a release branch"
 ---
 

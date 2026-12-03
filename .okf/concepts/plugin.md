@@ -3,14 +3,14 @@ type: Domain Concept
 title: "Plugin"
 description: "A way of signing in (or other feature) attached to the core: ID, Init, optionally Routes."
 tags: [concept, core, extension]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: plugin-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugin.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugin.go
     title: "plugin.go"
   - id: wiki-writing-plugins-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Writing-Plugins.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Writing-Plugins.md
     title: "wiki: Writing Plugins"
 ---
 

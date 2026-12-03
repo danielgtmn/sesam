@@ -3,14 +3,14 @@ type: Decision
 title: "OAuth tokens are random and stored hashed, not JWTs"
 description: "Access and refresh tokens are opaque random strings stored as SHA-256, like sessions; other servers check them by introspection."
 tags: [decision, security, oauth]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: issue-30
-    resource: https://github.com/danielgtmn/sesam/issues/30
+    resource: https://github.com/ownlabs-dev/sesam/issues/30
     title: "feat(oauthserver): sesam as an OAuth 2.1 server for other programs"
   - id: token-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/oauthserver/token.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/oauthserver/token.go
     title: "plugins/oauthserver/token.go"
 ---
 

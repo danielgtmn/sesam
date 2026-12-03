@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 // Active is what a session currently works in. Both are nil when nothing

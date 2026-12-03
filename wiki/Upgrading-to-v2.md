@@ -1,24 +1,24 @@
 # Upgrading to v2
 
-sesam v2 keeps its data with [ablage](https://github.com/danielgtmn/ablage) instead of its own adapter packages. **Your database stays as it is**: v2 reads and writes the `auth_*` tables sesam 1.x created, on SQLite and Postgres. Users stay signed in, passwords, attempt counters and reset links carry over. A test in the repository (`internal/v1compat`) creates databases with sesam v1.0.0 and goes on with v2.
+sesam v2 keeps its data with [ablage](https://github.com/ownlabs-dev/ablage) instead of its own adapter packages. **Your database stays as it is**: v2 reads and writes the `auth_*` tables sesam 1.x created, on SQLite and Postgres. Users stay signed in, passwords, attempt counters and reset links carry over. A test in the repository (`internal/v1compat`) creates databases with sesam v1.0.0 and goes on with v2.
 
 ## What to change in your code
 
 1. **Module path.** v2 is a new major version:
 
    ```sh
-   go get github.com/danielgtmn/sesam/v2@latest github.com/danielgtmn/ablage@latest
+   go get github.com/ownlabs-dev/sesam/v2@latest github.com/ownlabs-dev/ablage@latest
    ```
 
-   and replace `github.com/danielgtmn/sesam` by `github.com/danielgtmn/sesam/v2` in your imports (`…/v2/plugins/password`).
+   and replace `github.com/danielgtmn/sesam` by `github.com/ownlabs-dev/sesam/v2` in your imports (`…/v2/plugins/password`).
 
 2. **The store instead of the adapter.**
 
    | v1 | v2 |
    |---|---|
-   | `sqladapter.New(db, sqladapter.SQLite)` | `sqlstore.New(db, sqlstore.SQLite)` (`github.com/danielgtmn/ablage/sqlstore`) |
+   | `sqladapter.New(db, sqladapter.SQLite)` | `sqlstore.New(db, sqlstore.SQLite)` (`github.com/ownlabs-dev/ablage/sqlstore`) |
    | `sqladapter.New(db, sqladapter.Postgres)` | `sqlstore.New(db, sqlstore.Postgres)` |
-   | `memadapter.New()` | `memstore.New()` (`github.com/danielgtmn/ablage/memstore`) |
+   | `memadapter.New()` | `memstore.New()` (`github.com/ownlabs-dev/ablage/memstore`) |
    | `sesam.Config{Adapter: …}` | `sesam.Config{Store: …}` |
    | `auth.Adapter()` | `auth.Store()` |
    | `adapter.Row`, `adapter.Eq`, `adapter.ErrNotFound`, `adapter.ErrConflict`, `adapter.NormalizeTime` | `ablage.Row`, `ablage.Eq`, `ablage.ErrNotFound`, `ablage.ErrDuplicate`, `ablage.NormalizeTime` |

@@ -1,6 +1,6 @@
 # Organizations
 
-`github.com/danielgtmn/sesam/v2/plugins/organization` groups people into organizations: members with roles, invitations by e-mail, teams, organizations inside organizations (tenants of tenants), and the organization a session currently works in. Roles grant permissions, which the plugin checks for its own actions and the app can ask about for its own.
+`github.com/ownlabs-dev/sesam/v2/plugins/organization` groups people into organizations: members with roles, invitations by e-mail, teams, organizations inside organizations (tenants of tenants), and the organization a session currently works in. Roles grant permissions, which the plugin checks for its own actions and the app can ask about for its own.
 
 ```go
 org := organization.New(organization.Options{

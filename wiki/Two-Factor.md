@@ -1,6 +1,6 @@
 # Two-factor sign-in
 
-`github.com/danielgtmn/sesam/v2/plugins/twofactor` asks for a second step at sign-in: a 6-digit code from an authenticator app (Google Authenticator, 1Password, Aegis, …) or one of ten backup codes. It works with every way of signing in (the password plugin, later others) without them knowing about it.
+`github.com/ownlabs-dev/sesam/v2/plugins/twofactor` asks for a second step at sign-in: a 6-digit code from an authenticator app (Google Authenticator, 1Password, Aegis, …) or one of ten backup codes. It works with every way of signing in (the password plugin, later others) without them knowing about it.
 
 ```go
 box, err := panzerschrank.OpenKeyFile("data/secret.key") // creates the key on first start
@@ -11,7 +11,7 @@ auth, err := sesam.New(sesam.Config{…, Plugins: []sesam.Plugin{pw, tf}})
 
 ## The key
 
-The secret an authenticator app shares with sesam must be read back to check a code, so it cannot be hashed like a password. sesam stores it encrypted (AES-256-GCM, with [panzerschrank](https://github.com/danielgtmn/panzerschrank)) with a key that **the app** keeps outside the database:
+The secret an authenticator app shares with sesam must be read back to check a code, so it cannot be hashed like a password. sesam stores it encrypted (AES-256-GCM, with [panzerschrank](https://github.com/ownlabs-dev/panzerschrank)) with a key that **the app** keeps outside the database:
 
 - `panzerschrank.OpenKeyFile(path)` reads the key file, or creates it (mode 0600) on first start, or
 - `panzerschrank.NewFromBase64(os.Getenv("…"))` takes it from the environment (`panzerschrank.GenerateKeyBase64()` makes one).

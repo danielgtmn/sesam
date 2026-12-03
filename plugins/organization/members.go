@@ -6,9 +6,9 @@ import (
 	"slices"
 	"time"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 // Member is a person's direct membership in an organization.

@@ -2,7 +2,7 @@
 
 sesam is authentication you embed in a Go app. Instead of running a separate sign-in service, you add sesam to your program: it keeps users and sessions in your database, serves the sign-in endpoints under a path of your choice, and tells your handlers who is signed in.
 
-It is built like [Better Auth](https://www.better-auth.com): a small core, every way of signing in as a plugin, and the data in your database through [ablage](https://github.com/danielgtmn/ablage).
+It is built like [Better Auth](https://www.better-auth.com): a small core, every way of signing in as a plugin, and the data in your database through [ablage](https://github.com/ownlabs-dev/ablage).
 
 What it does today:
 
@@ -35,4 +35,4 @@ sesam is **early**. What exists is tested on every supported database, but the A
 - [[Architecture|Architecture]]: how the parts fit together
 - [[Development|Development]]: build, test, release
 
-The source is at <https://github.com/danielgtmn/sesam>.
+The source is at <https://github.com/ownlabs-dev/sesam>.

@@ -3,14 +3,14 @@ type: Domain Concept
 title: "sesam.Error"
 description: "Errors meant for people: a readable sentence, a stable code for programs, and the HTTP status."
 tags: [concept, core, errors]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: errors-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/errors.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/errors.go
     title: "errors.go"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
 ---
 

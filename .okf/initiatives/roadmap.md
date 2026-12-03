@@ -3,11 +3,11 @@ type: Roadmap
 title: "Roadmap"
 description: "What is done, what comes next (#9, #12, #14) and what comes later, as of 2026-11-28 (v2.3.0)."
 tags: [initiative, roadmap]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: wiki-roadmap-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Roadmap.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Roadmap.md
     title: "wiki: Roadmap"
 ---
 

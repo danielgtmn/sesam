@@ -2,22 +2,22 @@
 type: Go Package
 title: "Two-factor plugin"
 description: "Second step at sign-in: codes from an authenticator app (TOTP) or one of ten backup codes."
-resource: https://github.com/danielgtmn/sesam/blob/main/plugins/twofactor
+resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/twofactor
 tags: [component, plugin, twofactor, totp]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: plugins-twofactor-twofactor-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/twofactor/twofactor.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/twofactor/twofactor.go
     title: "plugins/twofactor/twofactor.go"
   - id: plugins-twofactor-routes-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/twofactor/routes.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/twofactor/routes.go
     title: "plugins/twofactor/routes.go"
   - id: wiki-two-factor-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Two-Factor.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Two-Factor.md
     title: "wiki: Two-Factor"
   - id: c-7a4939e
-    resource: https://github.com/danielgtmn/sesam/commit/7a4939e
+    resource: https://github.com/ownlabs-dev/sesam/commit/7a4939e
     title: "feat(twofactor): authenticator apps and backup codes"
 ---
 

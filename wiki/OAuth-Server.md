@@ -1,6 +1,6 @@
 # OAuth server
 
-`github.com/danielgtmn/sesam/v2/plugins/oauthserver` makes the app an **OAuth 2.1 authorization server**: other programs (MCP clients like Claude or Cursor, command-line tools, other apps) get access on behalf of a signed-in person, after the person agreed. It is also what remote MCP servers need (see [MCP servers](#mcp-servers)); OpenID Connect will build on it.
+`github.com/ownlabs-dev/sesam/v2/plugins/oauthserver` makes the app an **OAuth 2.1 authorization server**: other programs (MCP clients like Claude or Cursor, command-line tools, other apps) get access on behalf of a signed-in person, after the person agreed. It is also what remote MCP servers need (see [MCP servers](#mcp-servers)); OpenID Connect will build on it.
 
 ```go
 oa := oauthserver.New(oauthserver.Options{

@@ -2,16 +2,16 @@
 type: Test Module
 title: "internal/v1compat"
 description: "Separate Go module that builds a database with sesam v1.0.0 and proves sesam v2 keeps working with it on SQLite and Postgres."
-resource: https://github.com/danielgtmn/sesam/blob/main/internal/v1compat
+resource: https://github.com/ownlabs-dev/sesam/blob/main/internal/v1compat
 tags: [component, testing, compatibility]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: internal-v1compat-v1compat_test-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/internal/v1compat/v1compat_test.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/internal/v1compat/v1compat_test.go
     title: "internal/v1compat/v1compat_test.go"
   - id: c-f21b72e
-    resource: https://github.com/danielgtmn/sesam/commit/f21b72e
+    resource: https://github.com/ownlabs-dev/sesam/commit/f21b72e
     title: "feat!: store data with ablage"
 ---
 

@@ -1,8 +1,10 @@
 # Getting started
 
 ```sh
-go get github.com/danielgtmn/sesam/v2 github.com/danielgtmn/ablage
+go get github.com/ownlabs-dev/sesam/v2 github.com/ownlabs-dev/ablage
 ```
+
+The module moved from `github.com/danielgtmn/sesam/v2` to `github.com/ownlabs-dev/sesam/v2` (and ablage and panzerschrank moved with it). Versions up to v2.4.0 stay available under the old path; from v2.5.0 on, require the new one and change the imports. The code and your data stay the same.
 
 ## A complete app
 
@@ -10,7 +12,7 @@ go get github.com/danielgtmn/sesam/v2 github.com/danielgtmn/ablage
 
 ```go
 db, err := sql.Open("sqlite", "app.db?_pragma=foreign_keys(1)&_pragma=busy_timeout(10000)&_pragma=journal_mode(WAL)&_txlock=immediate")
-store, err := sqlstore.New(db, sqlstore.SQLite) // github.com/danielgtmn/ablage/sqlstore
+store, err := sqlstore.New(db, sqlstore.SQLite) // github.com/ownlabs-dev/ablage/sqlstore
 
 pw := password.New(password.Options{
     // optional, with SendEmail: enables "forgot password"

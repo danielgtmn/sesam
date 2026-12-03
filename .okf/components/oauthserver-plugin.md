@@ -2,22 +2,22 @@
 type: Go Package
 title: "OAuth server plugin"
 description: "sesam as an OAuth 2.1 authorization server: other programs, including MCP clients, get access on behalf of a person after consent."
-resource: https://github.com/danielgtmn/sesam/blob/main/plugins/oauthserver
+resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/oauthserver
 tags: [component, plugin, oauth, mcp]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: plugins-oauthserver
-    resource: https://github.com/danielgtmn/sesam/tree/main/plugins/oauthserver
+    resource: https://github.com/ownlabs-dev/sesam/tree/main/plugins/oauthserver
     title: "plugins/oauthserver"
   - id: wiki-oauth-server-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/OAuth-Server.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/OAuth-Server.md
     title: "wiki: OAuth Server"
   - id: c-4a514e5
-    resource: https://github.com/danielgtmn/sesam/commit/4a514e5
+    resource: https://github.com/ownlabs-dev/sesam/commit/4a514e5
     title: "feat(oauthserver): sesam as an OAuth 2.1 server"
   - id: c-db6959d
-    resource: https://github.com/danielgtmn/sesam/commit/db6959d
+    resource: https://github.com/ownlabs-dev/sesam/commit/db6959d
     title: "feat(oauthserver): sign-in for MCP servers"
 ---
 

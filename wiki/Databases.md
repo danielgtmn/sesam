@@ -1,11 +1,11 @@
 # Databases
 
-sesam keeps its data with [ablage](https://github.com/danielgtmn/ablage), a small database layer with three stores that behave the same:
+sesam keeps its data with [ablage](https://github.com/ownlabs-dev/ablage), a small database layer with three stores that behave the same:
 
 | Store | Package | For |
 |---|---|---|
-| SQL | `github.com/danielgtmn/ablage/sqlstore` | SQLite and Postgres through `database/sql` |
-| Memory | `github.com/danielgtmn/ablage/memstore` | Tests |
+| SQL | `github.com/ownlabs-dev/ablage/sqlstore` | SQLite and Postgres through `database/sql` |
+| Memory | `github.com/ownlabs-dev/ablage/memstore` | Tests |
 
 Plugins never write SQL: they declare their tables (usually as ablage repositories of a struct), and the store creates and queries them. The same store can hold your app's own tables.
 

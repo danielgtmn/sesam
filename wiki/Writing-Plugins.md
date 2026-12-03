@@ -18,7 +18,7 @@ The plugin value is its own Go API (`pw.SignIn(…)`), so apps get typed methods
 
 ## Declaring data
 
-Plugins keep their data with [ablage](https://github.com/danielgtmn/ablage) on the app's store (`a.Store()`). Declare the tables in `Init`, usually as a typed repository; `auth.Migrate` creates them.
+Plugins keep their data with [ablage](https://github.com/ownlabs-dev/ablage) on the app's store (`a.Store()`). Declare the tables in `Init`, usually as a typed repository; `auth.Migrate` creates them.
 
 ```go
 type secret struct {

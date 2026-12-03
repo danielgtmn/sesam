@@ -5,13 +5,13 @@ your app ──► sesam (core) ◄── plugins/password, later plugins/…
                 │                 (declare tables, add endpoints and hooks)
                 ▼
           ablage.Store     ◄── ablage/sqlstore (SQLite, Postgres)
-      (github.com/danielgtmn/ablage)  ablage/memstore (tests)
+      (github.com/ownlabs-dev/ablage)  ablage/memstore (tests)
 ```
 
 - **Core** (`package sesam`, the module root): users, sessions, cookies, attempt limits, one-time tokens, hooks, the HTTP handler and middleware. It knows no plugin and no database.
 - **Plugins** (`plugins/…`): ways to sign in and features. A plugin declares its tables and registers hooks (`Init`) and endpoints (`Routes`), and is itself the Go API for the app. Plugins never import each other.
 - **Providers** (`providers/…`, planned): definitions of other services (Google, Microsoft, GitHub) for a sign-in-with plugin. They are configuration, not plugins.
-- **Storage** is [ablage](https://github.com/danielgtmn/ablage), a separate module: typed repositories over a store with the same behaviour on SQLite, Postgres and memory. The core and plugins declare tables on the app's store; the app passes the store in and may keep its own tables there.
+- **Storage** is [ablage](https://github.com/ownlabs-dev/ablage), a separate module: typed repositories over a store with the same behaviour on SQLite, Postgres and memory. The core and plugins declare tables on the app's store; the app passes the store in and may keep its own tables there.
 
 Dependencies only point inward: plugins import the core, never the other way round. An app only downloads what it imports.
 

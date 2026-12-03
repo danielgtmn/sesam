@@ -2,23 +2,23 @@
 type: Go Package
 title: "Organization plugin"
 description: "Organizations with members, roles that grant permissions, invitations by e-mail, teams, nesting and an active organization per session."
-resource: https://github.com/danielgtmn/sesam/blob/main/plugins/organization
+resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/organization
 tags: [component, plugin, organization, permissions]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T06:33:16Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-03-01
 status: draft
 sources:
   - id: plugins-organization-organization-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/organization/organization.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/organization/organization.go
     title: "plugins/organization/organization.go"
   - id: plugins-organization-access-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/organization/access.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/organization/access.go
     title: "plugins/organization/access.go"
   - id: wiki-organizations-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Organizations.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Organizations.md
     title: "wiki: Organizations"
   - id: issue-17
-    resource: https://github.com/danielgtmn/sesam/issues/17
+    resource: https://github.com/ownlabs-dev/sesam/issues/17
     title: "feat(organization): organizations with members and roles, also nested"
 ---
 

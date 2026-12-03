@@ -3,14 +3,14 @@ type: Domain Entity
 title: "Session"
 description: "A signed-in state: an HttpOnly cookie with a random token, of which only the SHA-256 hash is stored in auth_sessions."
 tags: [concept, core, security]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: session-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/session.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/session.go
     title: "session.go"
   - id: sesam-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/sesam.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/sesam.go
     title: "sesam.go"
 ---
 

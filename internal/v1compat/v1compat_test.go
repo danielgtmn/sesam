@@ -21,11 +21,11 @@ import (
 	"github.com/danielgtmn/sesam/adapters/sqladapter"
 	v1password "github.com/danielgtmn/sesam/plugins/password"
 
-	"github.com/danielgtmn/ablage"
-	"github.com/danielgtmn/ablage/sqlstore"
+	"github.com/ownlabs-dev/ablage"
+	"github.com/ownlabs-dev/ablage/sqlstore"
 
-	"github.com/danielgtmn/sesam/v2"
-	"github.com/danielgtmn/sesam/v2/plugins/password"
+	"github.com/ownlabs-dev/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2/plugins/password"
 )
 
 var ctx = context.Background()

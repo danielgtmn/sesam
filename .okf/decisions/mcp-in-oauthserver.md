@@ -3,14 +3,14 @@ type: Decision
 title: "MCP support lives in the OAuth server plugin"
 description: "Protected resource metadata and the MCP challenge are part of plugins/oauthserver instead of a separate plugins/mcp."
 tags: [decision, architecture, oauth, mcp]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: issue-31
-    resource: https://github.com/danielgtmn/sesam/issues/31
+    resource: https://github.com/ownlabs-dev/sesam/issues/31
     title: "feat(mcp): sign-in for MCP servers"
   - id: c-db6959d
-    resource: https://github.com/danielgtmn/sesam/commit/db6959d
+    resource: https://github.com/ownlabs-dev/sesam/commit/db6959d
     title: "feat(oauthserver): sign-in for MCP servers"
 ---
 

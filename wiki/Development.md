@@ -27,7 +27,7 @@ Postgres tests read `SESAM_TEST_POSTGRES` (a DSN). Each test creates its own sch
 
 ## Conventions
 
-See [AGENTS.md](https://github.com/danielgtmn/sesam/blob/main/AGENTS.md). In short: dependencies point inward, plugins write no SQL, migrations only add, secrets are never stored, errors for people are `*sesam.Error` with a sentence about the effect, and what the database layer lacks is added to ablage, not worked around here.
+See [AGENTS.md](https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md). In short: dependencies point inward, plugins write no SQL, migrations only add, secrets are never stored, errors for people are `*sesam.Error` with a sentence about the effect, and what the database layer lacks is added to ablage, not worked around here.
 
 **Commit messages and pull request titles** follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <description>`, types `feat`, `fix`, `perf`, `docs`, `chore`, `ci`, `refactor`, `test`, `build`. The required check `commits` checks the title and every commit of a pull request into `main`.
 
@@ -37,7 +37,7 @@ A Go module is released by its tag. A release is made by hand from `main`: in th
 
 A Go version is just a git tag, and the Go module proxy keeps every version it has seen for good: a published version cannot be changed or deleted, only marked as retracted in `go.mod`. So release on purpose, when `main` is in a state worth keeping.
 
-Between releases, apps can use `go get github.com/danielgtmn/sesam/v2@main`. The module path carries the major version (`/v2`); a release with `!` that would make v3 must change it to `/v3` in the same pull request.
+Between releases, apps can use `go get github.com/ownlabs-dev/sesam/v2@main`. The module path carries the major version (`/v2`); a release with `!` that would make v3 must change it to `/v3` in the same pull request.
 
 ## The wiki
 
