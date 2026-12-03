@@ -3,14 +3,14 @@ type: Playbook
 title: "Documentation"
 description: "User docs live in wiki/ and are copied to the GitHub wiki; README and wiki change in the same PR as the behaviour."
 tags: [process, docs]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: github-workflows-wiki-yml
-    resource: https://github.com/danielgtmn/sesam/blob/main/.github/workflows/wiki.yml
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/.github/workflows/wiki.yml
     title: "wiki workflow"
 ---
 

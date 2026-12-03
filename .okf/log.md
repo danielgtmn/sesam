@@ -1,5 +1,8 @@
 # Update Log
 
+## 2026-12-03
+* **Update**: The repository moved to the ownlabs-dev organisation; the module path is now `github.com/ownlabs-dev/sesam/v2` and it requires ablage v0.5.0 and panzerschrank v0.2.0 under their new paths — [overview](/overview.md). `internal/v1compat` keeps building old databases with sesam v1.0.0 from `github.com/danielgtmn/sesam`.
+
 ## 2026-12-01
 * **Addition**: [Organization plugin](/components/organization-plugin.md) (#17) and the decision [the organization plugin checks permissions](/decisions/organization-permissions.md).
 * **Update**: [Roadmap](/initiatives/roadmap.md) and [overview](/overview.md) mention organizations.

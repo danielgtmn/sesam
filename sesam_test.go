@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/danielgtmn/ablage"
-	"github.com/danielgtmn/ablage/memstore"
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/ablage"
+	"github.com/ownlabs-dev/ablage/memstore"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 var ctx = context.Background()

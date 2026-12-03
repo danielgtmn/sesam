@@ -3,14 +3,14 @@ type: Decision
 title: "The app sends mail, sesam never does"
 description: "sesam composes mails but the host app delivers them through Config.SendEmail; no built-in SMTP."
 tags: [decision, mail, config]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: email-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/email.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/email.go
     title: "email.go"
   - id: c-5876ac7
-    resource: https://github.com/danielgtmn/sesam/commit/5876ac7
+    resource: https://github.com/ownlabs-dev/sesam/commit/5876ac7
     title: "feat: let the app deliver mail through Config.SendEmail"
 ---
 

@@ -1,17 +1,17 @@
 // A module of its own, so that sesam/v2 does not depend on sesam v1: the
 // test here builds databases with sesam v1.0.0 and continues with this
 // version.
-module github.com/danielgtmn/sesam/v2/internal/v1compat
+module github.com/ownlabs-dev/sesam/v2/internal/v1compat
 
 go 1.26.0
 
-replace github.com/danielgtmn/sesam/v2 => ../..
+replace github.com/ownlabs-dev/sesam/v2 => ../..
 
 require (
-	github.com/danielgtmn/ablage v0.2.0
 	github.com/danielgtmn/sesam v1.0.0
-	github.com/danielgtmn/sesam/v2 v2.0.0
 	github.com/jackc/pgx/v5 v5.13.0
+	github.com/ownlabs-dev/ablage v0.5.0
+	github.com/ownlabs-dev/sesam/v2 v2.0.0
 	modernc.org/sqlite v1.63.0
 )
 

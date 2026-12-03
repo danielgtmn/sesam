@@ -2,16 +2,16 @@
 type: Example App
 title: "examples/basic"
 description: "A minimal runnable app with SQLite used to try sesam and to test flows end to end with curl."
-resource: https://github.com/danielgtmn/sesam/blob/main/examples/basic/main.go
+resource: https://github.com/ownlabs-dev/sesam/blob/main/examples/basic/main.go
 tags: [component, example]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: examples-basic-main-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/examples/basic/main.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/examples/basic/main.go
     title: "examples/basic/main.go"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
 ---
 

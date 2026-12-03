@@ -3,11 +3,11 @@ type: Domain Entity
 title: "Account"
 description: "One way of signing in as a user, stored in auth_accounts and unique on (provider, provider_account_id)."
 tags: [concept, core]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: tables-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/tables.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/tables.go
     title: "tables.go"
 ---
 

@@ -1,7 +1,7 @@
 // Package sesam is authentication you embed in a Go app: users, sign-in,
 // sessions and cookies, with each way of signing in as a plugin (see
 // sesam/plugins) and the data in the app's own database through
-// github.com/danielgtmn/ablage (SQLite, Postgres, or memory for tests).
+// github.com/ownlabs-dev/ablage (SQLite, Postgres, or memory for tests).
 //
 // sesam answers "who is this?". What that person may do is up to the app.
 //
@@ -29,13 +29,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 )
 
 // Config configures an Auth. Store and BaseURL are required.
 type Config struct {
 	// Store keeps the data, e.g. sqlstore.New(db, sqlstore.SQLite) or
-	// memstore.New() (package github.com/danielgtmn/ablage). It may hold
+	// memstore.New() (package github.com/ownlabs-dev/ablage). It may hold
 	// the app's own tables too. sesam's tables are named "auth_…"; give the
 	// store no table prefix to keep them so.
 	Store ablage.Store

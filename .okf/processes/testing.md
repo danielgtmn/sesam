@@ -3,17 +3,17 @@ type: Playbook
 title: "Testing"
 description: "How sesam is tested: make test, Postgres in Docker, real HTTP clients, v1compat, and the end-to-end rule."
 tags: [process, testing]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: makefile
-    resource: https://github.com/danielgtmn/sesam/blob/main/Makefile
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/Makefile
     title: "Makefile"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: plugins-password-http_test-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/password/http_test.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/password/http_test.go
     title: "plugins/password/http_test.go"
 ---
 

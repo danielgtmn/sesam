@@ -3,14 +3,14 @@ type: Decision
 title: "Few dependencies, no drivers, no GPL"
 description: "Prefer the standard library, no database drivers in non-test code, no GPL/AGPL dependencies."
 tags: [decision, dependencies, licensing]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: go-mod
-    resource: https://github.com/danielgtmn/sesam/blob/main/go.mod
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/go.mod
     title: "go.mod"
 ---
 

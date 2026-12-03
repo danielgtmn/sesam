@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/danielgtmn/ablage/memstore"
+	"github.com/ownlabs-dev/ablage/memstore"
 )
 
 func getJSON(t *testing.T, u string) (map[string]any, http.Header) {

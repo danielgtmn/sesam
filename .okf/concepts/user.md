@@ -3,11 +3,11 @@ type: Domain Entity
 title: "User"
 description: "A person, stored in auth_users, identified by an e-mail address, a username, or both."
 tags: [concept, core]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: user-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/user.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/user.go
     title: "user.go"
 ---
 

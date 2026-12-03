@@ -3,7 +3,7 @@ package sesam
 import (
 	"time"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 )
 
 // Names of the core tables. sesam's tables start with "auth_", so they can

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 // Protected resources (RFC 9728), as MCP servers need them: a program that

@@ -10,7 +10,7 @@ sesam is authentication you embed in a Go app, in the spirit of Better
 Auth: a small core (users, sessions, cookies, attempt limits, one-time
 tokens, hooks, HTTP endpoints), each way of signing in as a plugin, and the
 data in the app's own database through
-[ablage](https://github.com/danielgtmn/ablage) (`~/Development/ablage`
+[ablage](https://github.com/ownlabs-dev/ablage) (`~/Development/ablage`
 locally), a separate module of the same maintainer. It answers "who is
 this?"; what a person may do is decided by the app, except inside
 organizations, where `plugins/organization` checks roles and permissions
@@ -42,7 +42,7 @@ sign-in with other services) and their service definitions under
 
 ## Rules that are easy to break
 
-- **Module path is `github.com/danielgtmn/sesam/v2`.** A breaking release
+- **Module path is `github.com/ownlabs-dev/sesam/v2`.** A breaking release
   (`!`) that would tag v3 must change the path to `/v3` in the same PR,
   else Go cannot import it.
 - **Dependencies point inward.** Plugins import the core; the core never
@@ -133,7 +133,7 @@ If something could not be tested end to end, say so explicitly.
 - **Releases are made by hand from `main`:** run the Release workflow
   (`gh workflow run release.yml --ref main`). It tags the next version
   computed from the commits (`fix:` patch, `feat:` minor, `!` major) and
-  publishes a GitHub release. Apps then `go get github.com/danielgtmn/sesam/v2@vX.Y.Z`.
+  publishes a GitHub release. Apps then `go get github.com/ownlabs-dev/sesam/v2@vX.Y.Z`.
   There is no release branch. A pushed version is permanent (the Go module
   proxy keeps it), so release on purpose, not on every merge.
 - Update the wiki (and README where it covers the same) in the same PR as

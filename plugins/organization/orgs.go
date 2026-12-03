@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 
-	"github.com/danielgtmn/sesam/v2"
+	"github.com/ownlabs-dev/sesam/v2"
 )
 
 // Organization is a group of people, e.g. a company or a customer.

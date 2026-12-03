@@ -3,11 +3,11 @@ type: Domain Entity
 title: "Verification (one-time token)"
 description: "A one-time token with a purpose and an expiry, stored as a SHA-256 hash in auth_verifications."
 tags: [concept, core, security]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: ratelimit-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/ratelimit.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/ratelimit.go
     title: "ratelimit.go"
 ---
 

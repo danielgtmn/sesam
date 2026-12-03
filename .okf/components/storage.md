@@ -2,22 +2,22 @@
 type: Subsystem
 title: "Storage layer (ablage)"
 description: "All data goes through ablage repositories on an ablage.Store the app passes in; sesam writes no SQL itself."
-resource: https://github.com/danielgtmn/sesam/blob/main/tables.go
+resource: https://github.com/ownlabs-dev/sesam/blob/main/tables.go
 tags: [component, storage, ablage]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: tables-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/tables.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/tables.go
     title: "tables.go"
   - id: wiki-databases-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Databases.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Databases.md
     title: "wiki: Databases"
   - id: c-f21b72e
-    resource: https://github.com/danielgtmn/sesam/commit/f21b72e
+    resource: https://github.com/ownlabs-dev/sesam/commit/f21b72e
     title: "feat!: store data with ablage"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
 ---
 

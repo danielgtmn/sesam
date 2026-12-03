@@ -2,16 +2,16 @@
 type: Go Package
 title: "internal/argon"
 description: "argon2id password hashing in the same encoded format as gpanel, 64 MiB per hash, concurrency bounded by Slots."
-resource: https://github.com/danielgtmn/sesam/blob/main/internal/argon/argon.go
+resource: https://github.com/ownlabs-dev/sesam/blob/main/internal/argon/argon.go
 tags: [component, security, password]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: internal-argon-argon-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/internal/argon/argon.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/internal/argon/argon.go
     title: "internal/argon/argon.go"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
 ---
 

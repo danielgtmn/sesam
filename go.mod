@@ -1,4 +1,4 @@
-module github.com/danielgtmn/sesam/v2
+module github.com/ownlabs-dev/sesam/v2
 
 go 1.26.0
 
@@ -8,10 +8,9 @@ require (
 	modernc.org/sqlite v1.63.0
 )
 
-require github.com/danielgtmn/panzerschrank v0.1.0
+require github.com/ownlabs-dev/panzerschrank v0.2.0
 
 require (
-	github.com/danielgtmn/ablage v0.2.0
 	github.com/dustin/go-humanize v1.1.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect
@@ -19,6 +18,7 @@ require (
 	github.com/jackc/puddle/v2 v2.2.3 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ncruces/go-strftime v1.1.0 // indirect
+	github.com/ownlabs-dev/ablage v0.5.0
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect

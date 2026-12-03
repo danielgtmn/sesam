@@ -3,17 +3,17 @@ type: Decision
 title: "Store data with ablage (v2)"
 description: "sesam dropped its own adapter layer and stores everything through ablage repositories; module path became /v2."
 tags: [decision, storage, breaking]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: c-f21b72e
-    resource: https://github.com/danielgtmn/sesam/commit/f21b72e
+    resource: https://github.com/ownlabs-dev/sesam/commit/f21b72e
     title: "feat!: store data with ablage"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: wiki-upgrading-to-v2-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Upgrading-to-v2.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Upgrading-to-v2.md
     title: "wiki: Upgrading to v2"
 ---
 

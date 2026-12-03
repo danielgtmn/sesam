@@ -3,17 +3,17 @@ type: Initiative
 title: "gpanel signs in through sesam"
 description: "gpanel, the first app, moved its sign-in to sesam; it drove several sesam changes and runs on sesam v2."
 tags: [initiative, gpanel]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: c-0c80cd9
-    resource: https://github.com/danielgtmn/sesam/commit/0c80cd9
+    resource: https://github.com/ownlabs-dev/sesam/commit/0c80cd9
     title: "feat(password)!: VerifyPassword, ResetPassword returns the user, fair client limit"
   - id: wiki-roadmap-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/wiki/Roadmap.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/wiki/Roadmap.md
     title: "wiki: Roadmap"
 ---
 

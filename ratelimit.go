@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/danielgtmn/ablage"
+	"github.com/ownlabs-dev/ablage"
 )
 
 // Limit counts an attempt under key and returns a *RateLimitError once more

@@ -3,14 +3,14 @@ type: Domain Concept
 title: "Attempt limits"
 description: "Counters of failed attempts in auth_rate_limits, keyed by a SHA-256 hash of the limit key, that survive restarts."
 tags: [concept, core, security]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:19:14Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: ratelimit-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/ratelimit.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/ratelimit.go
     title: "ratelimit.go"
   - id: plugins-password-password-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/password/password.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/password/password.go
     title: "plugins/password/password.go"
 ---
 

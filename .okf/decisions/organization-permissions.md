@@ -3,18 +3,18 @@ type: Decision
 title: "The organization plugin checks permissions"
 description: "Inside organizations sesam decides what a member may do, with roles that grant permissions the app can extend; elsewhere the app still decides."
 tags: [decision, organization, permissions, scope]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-12-01T06:33:16Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-03-01
 status: draft
 sources:
   - id: plugins-organization-access-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/plugins/organization/access.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/plugins/organization/access.go
     title: "plugins/organization/access.go"
   - id: agents-md
-    resource: https://github.com/danielgtmn/sesam/blob/main/AGENTS.md
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/AGENTS.md
     title: "AGENTS.md"
   - id: issue-17
-    resource: https://github.com/danielgtmn/sesam/issues/17
+    resource: https://github.com/ownlabs-dev/sesam/issues/17
     title: "feat(organization): organizations with members and roles, also nested"
 ---
 

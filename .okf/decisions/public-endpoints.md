@@ -3,14 +3,14 @@ type: Decision
 title: "Public endpoints skip the origin check and allow CORS"
 description: "Router.HandlePublic registers endpoints any site may call, without cookies; used for OAuth token, revocation, introspection and registration."
 tags: [decision, security, http, oauth]
-generated: { by: claude-code/claude-opus-5-5, at: 2026-11-28T20:43:47Z }
+generated: { by: claude-code/claude-opus-5-5, at: 2026-12-03T12:00:00Z }
 stale_after: 2027-02-28
 sources:
   - id: http-go
-    resource: https://github.com/danielgtmn/sesam/blob/main/http.go
+    resource: https://github.com/ownlabs-dev/sesam/blob/main/http.go
     title: "http.go"
   - id: c-4a514e5
-    resource: https://github.com/danielgtmn/sesam/commit/4a514e5
+    resource: https://github.com/ownlabs-dev/sesam/commit/4a514e5
     title: "feat(oauthserver): sesam as an OAuth 2.1 server"
 ---
 
