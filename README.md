@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/sesam-logo-light.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/sesam-logo-dark.svg">
+  <img src="docs/images/sesam-logo-dark.svg" alt="sesam" height="56">
+</picture>
+
 # sesam
 
 Authentication you embed in your Go app. Users, sign-in, sessions and
@@ -7,7 +13,7 @@ for Go.
 
 ```go
 db, _ := sql.Open("sqlite", "app.db?_pragma=foreign_keys(1)&_pragma=busy_timeout(10000)&_txlock=immediate")
-store, _ := sqlstore.New(db, sqlstore.SQLite) // github.com/danielgtmn/ablage
+store, _ := sqlstore.New(db, sqlstore.SQLite) // github.com/ownlabs-dev/ablage
 
 pw := password.New(password.Options{})
 auth, err := sesam.New(sesam.Config{
@@ -31,7 +37,7 @@ if cur, ok := sesam.FromContext(r.Context()); ok {
 **Early.** The core, the password plugin, two-factor sign-in, the OAuth server and organizations work and are tested on SQLite,
 Postgres and memory. The API may still
 change before 1.0. Passkeys and sign-in
-with other services are planned (see the [roadmap](https://github.com/danielgtmn/sesam/wiki/Roadmap)).
+with other services are planned (see the [roadmap](https://github.com/ownlabs-dev/sesam/wiki/Roadmap)).
 
 ## What you get
 
@@ -46,7 +52,7 @@ with other services are planned (see the [roadmap](https://github.com/danielgtmn
 - **Protection against other sites:** changing requests must come from your
   origin or ones you trust, optionally with a header of your choice.
 - **Your database:** SQLite or Postgres through `database/sql`, with the
-  driver you already use, via [ablage](https://github.com/danielgtmn/ablage).
+  driver you already use, via [ablage](https://github.com/ownlabs-dev/ablage).
   Tables are named `auth_users`, … and created by `Migrate`, which only
   ever adds. Or print the SQL with `DDL()` and run it with your own
   migrations.
@@ -60,20 +66,20 @@ with other services are planned (see the [roadmap](https://github.com/danielgtmn
 
 | Package | What it is |
 |---|---|
-| `github.com/danielgtmn/sesam/v2` | the core |
+| `github.com/ownlabs-dev/sesam/v2` | the core |
 | `…/v2/plugins/password` | e-mail or username and password |
 | `…/v2/plugins/twofactor` | second step at sign-in: authenticator app codes and backup codes |
 | `…/v2/plugins/oauthserver` | OAuth 2.1 server: other programs get access on behalf of a person; sign-in for MCP servers |
 | `…/v2/plugins/organization` | organizations: members, roles and permissions, invitations, teams, nesting |
-| `github.com/danielgtmn/ablage/sqlstore` | SQLite and Postgres |
-| `github.com/danielgtmn/ablage/memstore` | in memory, for tests |
+| `github.com/ownlabs-dev/ablage/sqlstore` | SQLite and Postgres |
+| `github.com/ownlabs-dev/ablage/memstore` | in memory, for tests |
 
-Coming from v1: see [Upgrading to v2](https://github.com/danielgtmn/sesam/wiki/Upgrading-to-v2);
+Coming from v1: see [Upgrading to v2](https://github.com/ownlabs-dev/sesam/wiki/Upgrading-to-v2);
 databases created by v1 keep working.
 
 ## Documentation
 
-The [wiki](https://github.com/danielgtmn/sesam/wiki): getting started,
+The [wiki](https://github.com/ownlabs-dev/sesam/wiki): getting started,
 configuration, the endpoints, databases, writing plugins, security.
 
 ## Development
