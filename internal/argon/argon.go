@@ -9,21 +9,44 @@ import (
 	"encoding/base64"
 	"fmt"
 	"strings"
+	"testing"
 
 	"golang.org/x/crypto/argon2"
 )
 
-// Parameters for new hashes. Verification reads the parameters from the
-// stored hash, so these can be raised later.
 const (
-	argonTime    = 2
-	argonMemory  = 64 * 1024 // KiB
-	argonThreads = 2
 	argonSaltLen = 16
 	argonKeyLen  = 32
 )
 
+// cost holds the argon2id parameters for new hashes.
+type cost struct {
+	memory, time uint32 // memory in KiB
+	threads      uint8
+}
+
+// newCost returns the parameters for new hashes. Verification reads the
+// parameters from the stored hash, so these can be raised later.
+//
+// In test binaries (built by go test, including the tests of apps that import
+// sesam) new hashes use the smallest parameters Verify accepts. Under the race
+// detector every memory access of argon2 is instrumented, and one hash with
+// the production parameters takes seconds; tests that create users or sign
+// in would spend most of their time hashing. Hashes made this way are only
+// ever stored in test databases. Programs built with go build always get the
+// production parameters.
+func newCost(test bool) cost {
+	if test {
+		return cost{memory: 8, time: 1, threads: 1}
+	}
+	return cost{memory: 64 * 1024, time: 2, threads: 2}
+}
+
+// hashCost is the cost of new hashes in this binary.
+var hashCost = newCost(testing.Testing())
+
 // Slots bounds concurrent hashing in one process: each hash takes 64 MiB.
+// (Test binaries use far less, see newCost.)
 type Slots chan struct{}
 
 // NewSlots returns room for n hashes at the same time.
@@ -31,16 +54,20 @@ func NewSlots(n int) Slots { return make(Slots, n) }
 
 // Hash returns an encoded argon2id hash of pw.
 func (s Slots) Hash(pw string) (string, error) {
+	return s.hash(pw, hashCost)
+}
+
+func (s Slots) hash(pw string, c cost) (string, error) {
 	salt := make([]byte, argonSaltLen)
 	if _, err := rand.Read(salt); err != nil {
 		return "", err
 	}
 	s <- struct{}{}
-	key := argon2.IDKey([]byte(pw), salt, argonTime, argonMemory, argonThreads, argonKeyLen)
+	key := argon2.IDKey([]byte(pw), salt, c.time, c.memory, c.threads, argonKeyLen)
 	<-s
 	b64 := base64.RawStdEncoding
 	return fmt.Sprintf("$argon2id$v=%d$m=%d,t=%d,p=%d$%s$%s",
-		argon2.Version, argonMemory, argonTime, argonThreads, b64.EncodeToString(salt), b64.EncodeToString(key)), nil
+		argon2.Version, c.memory, c.time, c.threads, b64.EncodeToString(salt), b64.EncodeToString(key)), nil
 }
 
 // Verify compares pw with an encoded argon2id hash in constant time.

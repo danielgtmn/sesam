@@ -23,6 +23,7 @@ Postgres tests read `SESAM_TEST_POSTGRES` (a DSN). Each test creates its own sch
 - The core's tests (`sesam_test.go`) use the memory store and a fake clock. The stores themselves are tested in ablage.
 - `internal/v1compat` (a module of its own, as it imports sesam v1): creates databases with sesam v1.0.0 on SQLite and Postgres and continues with this version.
 - `plugins/password/http_test.go` drives the endpoints with a real HTTP client and cookie jar on all three databases.
+- Password hashes made in tests use cheap argon2id parameters (`internal/argon`, via `testing.Testing()`), because one hash with the production parameters takes seconds under `-race`. `internal/argon` tests the production parameters directly.
 - `examples/basic` is a runnable app for trying changes by hand.
 
 ## Conventions

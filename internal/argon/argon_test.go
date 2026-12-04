@@ -6,14 +6,46 @@ import (
 )
 
 func TestHashAndVerify(t *testing.T) {
-	s := NewSlots(2)
+	for _, tc := range []struct {
+		name   string
+		cost   cost
+		prefix string
+	}{
+		{"production", newCost(false), "$argon2id$v=19$m=65536,t=2,p=2$"},
+		{"test binary", newCost(true), "$argon2id$v=19$m=8,t=1,p=1$"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := NewSlots(2)
+			h, err := s.hash("correct horse", tc.cost)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !strings.HasPrefix(h, tc.prefix) {
+				t.Fatalf("unexpected format %q", h)
+			}
+			checkHash(t, s, h)
+		})
+	}
+}
+
+// Hash, as called by the plugins, uses the cheap parameters in test binaries.
+func TestHashUsesTestCostInTests(t *testing.T) {
+	if hashCost != newCost(true) {
+		t.Fatalf("hashCost = %+v in a test binary", hashCost)
+	}
+	s := NewSlots(1)
 	h, err := s.Hash("correct horse")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(h, "$argon2id$v=19$m=65536,t=2,p=2$") {
+	if !strings.HasPrefix(h, "$argon2id$v=19$m=8,t=1,p=1$") {
 		t.Fatalf("unexpected format %q", h)
 	}
+	checkHash(t, s, h)
+}
+
+func checkHash(t *testing.T, s Slots, h string) {
+	t.Helper()
 	if !WellFormed(h) {
 		t.Fatal("own hash not well formed")
 	}
