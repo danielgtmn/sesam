@@ -67,4 +67,4 @@ With `password.EmailOrUsername`, a sign-in form can have one field "name or e-ma
 - **Successful sign-in** clears the failed attempts for that name and does not count against the client address, so many people behind one address are not turned away.
 - **Password change** ends all other sessions; **set and reset** end all sessions.
 - **Reset requests** answer the same for known and unknown addresses. At most 3 mails per address and hour. Links work once, and a newer link replaces an older one. Using a link marks the e-mail address as verified.
-- **Hashing** is argon2id (64 MiB, 2 passes, 2 lanes) in the format `$argon2id$v=19$m=65536,t=2,p=2$…`.
+- **Hashing** is argon2id (64 MiB, 2 passes, 2 lanes) in the format `$argon2id$v=19$m=65536,t=2,p=2$…`. In test binaries (built by `go test`, also your app's) new hashes use the smallest parameters (`m=8,t=1,p=1`), so tests that create users stay fast, especially under `-race`; programs built with `go build` always use the full parameters.
